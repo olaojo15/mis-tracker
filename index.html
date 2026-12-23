@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>MIS Tracker</title>
+<meta name="description" content="Which management information systems England's schools use.">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';font-src 'self';img-src 'self' data:;connect-src 'self' https://api.github.com;manifest-src 'self';base-uri 'none';form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MIS Tracker">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#1a1a19" media="(prefers-color-scheme:dark)">
+<style>
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken-grotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#141413,#f1f0ea);--mut:light-dark(#5f5e58,#a9a89f);--plane:light-dark(#ecece8,#262624);--line:light-dark(#d8d8d4,#3b3b38);--hot:#ffe600;
+--s0:light-dark(#257de0,#338ced);--s1:light-dark(#f47230,#e76624);--s2:light-dark(#00b894,#00a888);--s3:light-dark(#f2a600,#d28e05);--s4:light-dark(#ee7fac,#e24d8b);--s5:light-dark(#008a17,#0aac23);--s6:light-dark(#8d8c85,#7d7c75)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}h1{font-weight:500;font-size:clamp(28px,3.1vw,42px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}h2{font-weight:600;font-size:20px;line-height:1.25}
+html{-webkit-text-size-adjust:100%}button,a,select,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:active{opacity:.62}a{color:inherit;text-underline-offset:3px}
+select{appearance:none;-webkit-appearance:none;padding-right:34px!important;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%)!important;background-size:6px 6px!important;background-position:calc(100% - 19px) 52%,calc(100% - 13px) 52%!important;background-repeat:no-repeat!important}input[type=search]{appearance:none;-webkit-appearance:none}
+@keyframes enter{from{opacity:0;transform:translateY(6px)}}section[role=tabpanel]:not([hidden])>*{animation:enter .28s cubic-bezier(.2,.7,.3,1)}@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}.first path[pathLength]{stroke-dasharray:1;animation:trace 1.1s cubic-bezier(.4,0,.2,1)}:focus-visible{outline:3px solid var(--s0);outline-offset:2px}
+.mut{color:var(--mut)}.sm{font-size:14px}.wrap{max-width:1360px;margin:auto;padding:0 max(20px,2.4vw,env(safe-area-inset-right)) 0 max(20px,2.4vw,env(safe-area-inset-left))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;gap:24px;min-height:60px}
+.brand{font-weight:700;white-space:nowrap}.brand small{font-weight:500;font-size:13px;background:var(--hot);color:#141413;padding:3px 7px;margin-left:8px}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav button{flex:none;min-height:44px;padding:0 14px;background:none;border:0;border-bottom:3px solid transparent;border-top:3px solid transparent;color:var(--mut);font-weight:500}
+nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+section[role=tabpanel]{padding:28px 0 56px}section[hidden]{display:none}
+.head{display:flex;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:20px}.head h1{max-width:21em;flex:1 1 0}.head .ctl{flex:none}@media(max-width:1000px){.head{flex-wrap:wrap}.head h1{flex:1 1 100%}.head .ctl{flex:initial}}
+.seg{display:inline-flex;border:1px solid var(--ink)}.seg button{min-height:44px;padding:0 16px;border:0;background:none}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+select,input[type=search]{min-height:44px;border:1px solid var(--ink);background:var(--bg);padding:0 12px;border-radius:0;font-size:16px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.panel{background:var(--plane);padding:20px}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:10px 12px;font-size:14px;line-height:1.45;z-index:9;max-width:260px;display:none}
+.tip b{font-weight:600}.key{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+.up{flex:none;position:relative;width:44px;height:44px;margin:0 -10px 0 -8px;border:0;background:none;display:grid;place-items:center}.up svg{width:24px;height:24px}.up i{position:absolute;top:8px;right:7px;width:11px;height:11px;border-radius:50%;background:#1f9d3a;border:2px solid var(--bg)}.up i[hidden]{display:none}.visitor .up{display:none}
+@media(max-width:1000px){.top .wrap{flex-wrap:wrap;gap:0;padding-top:8px}.brand{margin-right:auto}nav{order:3;width:calc(100% + 28px);margin:0 -14px;justify-content:space-between}nav button{padding:0 clamp(10px,1.8vw,16px)}}
+</style>
+<style>
+[hidden]{display:none!important}
+.door{min-height:100dvh;display:grid;align-content:center;justify-items:start;gap:18px;max-width:560px;margin:auto;padding:max(32px,env(safe-area-inset-top)) 24px max(32px,env(safe-area-inset-bottom))}.door img{width:88px;height:88px;border-radius:20px}.door form{display:grid;gap:16px;width:100%}.door label,.fld{display:grid;gap:6px;font-weight:600}.door input:not([type=checkbox]),.fld input,.fld select,.fld textarea{min-height:48px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);padding:0 12px;border-radius:0;font-size:17px;width:100%;font-weight:400}.fld textarea{padding:10px 12px;min-height:84px;font-family:inherit;line-height:1.4}
+.btn{min-height:48px;padding:0 20px;border:1px solid var(--ink);background:none;font-weight:600}.btn.main{background:var(--hot);border-color:var(--hot);color:#141413}.btn:disabled{opacity:.5;cursor:default}.chk{display:flex!important;grid-template-columns:none;align-items:center;gap:10px;font-weight:400!important}.chk input{width:24px;height:24px;accent-color:#1f9d3a}.err{color:light-dark(#a3261a,#ff9a8d);font-weight:600}.door ol{margin:0;padding-left:22px}.door li{margin:0 0 6px}
+#credentialGate{margin:auto;border:0;padding:28px;width:min(420px,92vw);background:var(--bg);color:var(--ink)}#credentialGate::backdrop{background:var(--plane)}#credentialGate form{display:grid;gap:14px}#credentialGate label{display:grid;gap:6px;font-weight:600}#credentialGate input[type=password]{min-height:48px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);padding:0 12px;font-size:17px;border-radius:0}
+#load{padding:22vh 0;text-align:center}
+</style>
+<div class="door" id="door" hidden><img src="icon-192.png" alt=""><h1>MIS Tracker isn’t public yet</h1><p>It will show which management information systems England’s schools use, and how that has changed since 2010.</p><button class="btn" id="own">Owner sign in</button></div>
+<div class="door" id="setup" hidden><img src="icon-192.png" alt=""><h1>Set up this device</h1><form id="setupF"><p>Choose a passcode, then paste your GitHub token. Both stay on this device, with the token locked by the passcode.</p><label>Passcode, at least 8 characters<input type="password" id="sP" required minlength="8" autocomplete="new-password"></label><label>Passcode again<input type="password" id="sP2" required autocomplete="new-password"></label><label>GitHub token<input type="password" id="sT" required autocomplete="off" autocapitalize="off" spellcheck="false"></label><label class="chk"><input type="checkbox" id="sR">Keep unlocked on this device</label><p class="err" id="sE" role="alert"></p><button class="btn main" id="sB">Check and save</button></form></div>
+<div id="load" role="status" hidden>Loading the latest figures</div>
+<div id="app" hidden>
+<header class="top"><div class="wrap"><div class="brand">MIS Tracker</div>
+<nav role="tablist" aria-label="Views">
+<button role="tab" id="t-dashboard" data-v="dashboard">Dashboard</button><button role="tab" id="t-market" data-v="market">Market in motion</button><button role="tab" id="t-forecast" data-v="forecast">Forecast</button><button role="tab" id="t-suppliers" data-v="suppliers">Suppliers</button><button role="tab" id="t-trusts" data-v="trusts">Trusts</button><button role="tab" id="t-schools" data-v="schools">Schools</button><button role="tab" id="t-money" data-v="money">Money</button></nav><button class="up" id="up" aria-label="Updates" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5l1.6 1.6L8.500 5M4 12.500l1.600 1.600L8.500 11M4 18.500l1.600 1.600L8.500 17M12.500 6.500H20M12.500 12.500H20M12.500 18.500H20"/></svg><i id="up-dot" hidden></i></button></div></header>
+<main class="wrap">
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:24px}
+.kpis div{background:var(--bg);padding:12px 16px 11px}.kpis .big{font-size:34px;font-weight:500;line-height:1.1;letter-spacing:-.02em}.kpis .lead{background:#c4f0c2;color:#141413}.kpis .lead .mut{color:#2f4a2e}
+.due{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.due span:last-child{text-align:right}.due.now{background:#c4f0c2;color:#141413;padding:10px}.due.now .mut{color:#2f4a2e}.two{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:32px}
+.chart{width:100%;display:block;touch-action:pan-y}.chart text{font-size:13px;fill:var(--mut)}.chart .lab{fill:var(--ink);font-weight:600}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin:6px 0 10px}
+.bars{display:grid;gap:16px;margin-top:20px}.bars .r{display:grid;grid-template-columns:7.6em minmax(0,1fr) 4.6em;gap:10px;align-items:center;font-size:15px}.bars .v{text-align:right;font-weight:600}
+.div{position:relative;height:18px;background:linear-gradient(var(--line),var(--line)) 50%/1px 100% no-repeat}.div i{position:absolute;top:0;height:100%;border-radius:0 4px 4px 0}.div i.n{border-radius:4px 0 0 4px}
+.moves{margin-top:36px}table{border-collapse:collapse;width:100%}th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line)}th{font-weight:600;font-size:14px;color:var(--mut)}th:first-child,td:first-child{text-align:left;padding-left:0}.scroll{overflow-x:auto}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section role="tabpanel" id="v-dashboard" aria-labelledby="t-dashboard">
+<div class="head"><h1 id="d-title"></h1><div class="ctl"><label class="sm mut" for="ph">School type</label><select id="ph"></select><div class="seg" role="group" aria-label="Measure"><button id="m-share" aria-pressed="true">Share</button><button id="m-n" aria-pressed="false">Schools</button></div></div></div>
+<div class="kpis" id="kpis"></div>
+<div class="two"><div><h2 id="c-title"></h2><div class="leg" id="leg"></div><svg class="chart" id="line" height="400" role="img" aria-label="Suppliers over time"></svg><p class="sm mut">Point or drag along the chart for figures. No releases were found for spring and summer 2011 to 2013, and the summer 2020 census was cancelled.</p></div>
+<div><h2>Change over the last year</h2><p class="sm mut" id="chg-s"></p><div class="bars" id="chg"></div></div></div>
+<div class="moves"><div class="head" style="margin-bottom:6px"><h2 id="mv-title"></h2><div class="ctl"><label class="sm mut" for="mv">Census</label><select id="mv"></select></div></div><div class="scroll"><table id="mvt"><thead><tr><th>From</th><th style="text-align:left">To</th><th>Schools</th><th>Share of all moves</th></tr></thead><tbody></tbody></table></div></div>
+</section>
+
+<style>
+.stage{background:var(--plane);position:relative}.stage canvas{display:block;width:100%;height:clamp(380px,calc(100dvh - 306px),900px)}@media(max-width:1000px){.stage canvas{height:clamp(420px,calc(100dvh - 390px),900px)}}
+.play{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:16px}
+.play button.go{min-width:104px;min-height:52px;background:var(--hot);color:#141413;border:0;font-weight:700}
+input[type=range]{width:100%;height:44px;margin:0;appearance:none;-webkit-appearance:none;background:none}input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--ink)}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-13px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);box-shadow:0 0 0 2px var(--ink)}input[type=range]::-moz-range-track{height:4px;background:var(--ink)}input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--ink);border:4px solid var(--bg)}
+.yr{font-size:34px;font-weight:500;letter-spacing:-.02em;min-width:6.2em}.cap{min-height:3em;margin-top:12px;max-width:60em}
+@media(max-width:760px){.play{grid-template-columns:auto minmax(0,1fr)}.play input{grid-column:1/-1}.yr{font-size:26px}}
+</style>
+<section role="tabpanel" id="v-market" aria-labelledby="t-market" hidden>
+<div class="head"><h1>Watch schools leave SIMS, one dot at a time</h1><p class="mut sm">Each dot is about 20 schools</p></div>
+<div class="stage"><canvas id="cv" role="img" aria-label="Animated clusters of schools by supplier"></canvas></div>
+<div class="play"><button class="go" id="go">Play</button><div class="yr" id="yr"></div><input type="range" id="sc" min="0" max="1" value="0" aria-label="Census"><select id="sp" aria-label="Speed"><option value="1600">Slow</option><option value="950" selected>Normal</option><option value="450">Fast</option></select></div>
+<p class="cap" id="cap" aria-live="polite"></p>
+</section>
+
+<style>
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:28px}.notes .note{margin:0}.note{border:1px solid var(--ink);padding:16px 18px;margin-top:24px}.note h2{margin-bottom:6px}.note.hot{background:var(--hot);color:#141413;border-color:var(--hot)}
+.lar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 9.5em;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}.lar .b{height:14px;background:var(--line)}.lar .b i{display:block;height:100%;background:var(--s0);border-radius:0 4px 4px 0}.lar span:last-child{text-align:right}
+</style>
+<section role="tabpanel" id="v-forecast" aria-labelledby="t-forecast" hidden>
+<div class="head"><h1 id="fo-t"></h1></div>
+<div class="two"><div><h2>Share of schools, with three-year forecast</h2><div class="leg" id="fleg"></div><svg class="chart" id="fc" height="400" role="img" aria-label="Forecast shares"></svg><p class="sm mut">Dashed lines are forecasts. The shaded range is the largest miss when the same method was tested on past years.</p></div>
+<div><h2>How good would it have been?</h2><p class="sm mut">SIMS share each autumn, forecast one year earlier</p><div class="scroll"><table id="tst"><thead><tr><th>Autumn</th><th>Forecast</th><th>Actual</th><th>Miss</th></tr></thead><tbody></tbody></table></div><p class="sm" style="margin-top:12px" id="fo-m"></p></div></div>
+<div class="notes" id="fo-n"></div>
+<div style="margin-top:32px"><div class="head" style="margin-bottom:8px"><div><h2>Where SIMS is losing schools fastest</h2><p class="sm mut"><span id="lal-s"></span> Areas with 20 or more SIMS schools.</p></div></div><div id="lal"></div>
+<div class="note"><h2>Which schools are likely to switch?</h2><p><span id="fo-p"></span></p></div></div>
+</section>
+
+<style>
+.sup{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:start}.ll h3{font-size:16px;font-weight:600;margin:20px 0 4px}.ll h3 span{font-weight:400;color:var(--mut)}
+.lr{display:grid;grid-template-columns:8.4em minmax(0,1fr) 4.4em;gap:12px;align-items:center;width:100%;min-height:44px;padding:0 8px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;font-size:15px}.lr svg{width:100%;height:38px;display:block}.lr span:last-child{text-align:right}.lr[aria-current=true]{background:var(--hot);color:#141413}.lr[aria-current=true] .mut{color:#3d3b1a}
+.ax{display:grid;grid-template-columns:8.4em minmax(0,1fr) 4.4em;gap:12px;padding:0 8px;font-size:13px;color:var(--mut)}.ax div{display:flex;justify-content:space-between}
+#sd{position:sticky;top:80px;max-height:calc(100dvh - 96px);overscroll-behavior:contain;overflow:auto;padding-bottom:20px}.st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 6px}.st b{display:block;font-size:22px;font-weight:500;line-height:1.15}.io{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:14px;font-size:14px}.io p,.st p{margin:0}.io h3{font-size:15px;font-weight:600;margin:0 0 6px}.io .q{display:flex;justify-content:space-between;gap:8px;padding:3px 0}.lk{min-height:44px;border:1px solid var(--ink);background:none;padding:0 14px;margin:8px 8px 12px 0}
+@media(max-width:900px){.sup{grid-template-columns:minmax(0,1fr)}#sd{position:static;max-height:none}}
+@media(max-width:560px){.ax div span:nth-child(even){display:none}.lr,.ax{grid-template-columns:7.4em minmax(0,1fr) 3.4em;gap:10px;padding:0 4px;font-size:14px}.st{grid-template-columns:1fr 1fr}}
+</style>
+<section role="tabpanel" id="v-suppliers" aria-labelledby="t-suppliers" hidden>
+<div class="head"><h1 id="su-title"></h1><div class="ctl"><span class="sm mut">Group by</span><div class="seg" role="group" aria-label="Group by"><button id="gb-s" aria-pressed="true">What happened</button><button id="gb-o" aria-pressed="false">Owner today</button></div></div></div>
+<div class="sup"><div class="ll"><p class="sm mut">The thicker the line, the more schools. Small suppliers are drawn larger than true scale so you can see them. Tap one for its story.</p><div class="ax" style="margin-top:10px"><span></span><div id="su-ax"></div><span style="text-align:right">Schools now</span></div><div id="ll"></div></div><div class="panel" id="sd"></div></div>
+</section>
+<style>
+.sm3 b{font-weight:600}.tg{display:block;width:100%}.tg rect{cursor:pointer}.tax{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin:14px 0 4px}.ev{display:grid;gap:4px;margin:6px 0 0;font-size:15px}.ev p{margin:0;display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:10px}.wl{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--line)}.wl button{width:100%;min-height:48px;background:none;border:0;border-bottom:1px solid var(--line);padding:8px 4px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left}.wl span:last-child{text-align:right}.wg{margin:0 0 36px;max-width:900px}.sg{background:#c4f0c2;color:#141413;padding:12px 14px;margin:12px 0 0}.sg a{color:inherit}
+#ct{width:100%;border-collapse:collapse}#ct th,#ct td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}#ct .num{text-align:right;white-space:nowrap}@media(max-width:560px){#ct .num{display:none}#ct td{font-size:15px}}#ct button{background:none;border:0;padding:0;text-align:left;text-decoration:underline;text-underline-offset:3px;min-height:32px}
+</style>
+<section role="tabpanel" id="v-trusts" aria-labelledby="t-trusts" hidden>
+<div class="head"><h1 id="tr-h">When a trust changes supplier, its schools usually go together</h1><div class="ctl"><div class="seg" role="group" aria-label="View"><button id="tv-f" aria-pressed="true">Find a trust</button><button id="tv-w" aria-pressed="false">Watch list</button><button id="tv-c" aria-pressed="false">Contracts</button></div></div></div>
+<div id="tp-f"><div class="find"><div><input type="search" id="tq" placeholder="Trust name" aria-label="Trust name" style="width:100%"><p class="sm mut" id="tc" style="margin-top:10px" aria-live="polite">Loading trusts</p><ul class="res" id="tl"></ul></div><div class="panel" id="td"></div></div></div>
+<div id="tp-w" hidden></div>
+<div id="tp-c" hidden><p style="max-width:760px">These are the running contracts found so far in public notices. Many trusts never publish one, so a trust missing from this list may still be about to change.</p><div class="scroll" style="margin-top:14px"><table id="ct"><thead><tr><th>Trust</th><th>Contract with</th><th>Ends</th><th class="num">Value</th><th>Notice</th></tr></thead><tbody></tbody></table></div><p class="sm mut" style="margin-top:12px">Sources: Contracts Finder and Find a Tender, last read on <span id="r-con"></span>. Notices don’t always say whether a value includes VAT.</p></div>
+</section>
+<style>
+.find{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}.res{list-style:none;margin:12px 0 0;padding:0;max-height:max(420px,calc(100dvh - 300px));overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-top:1px solid var(--line)}
+.res button{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 8px;min-height:52px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}.res button[aria-current=true]{background:var(--hot);color:#141413}.res button[aria-current=true] .mut{color:#3d3b1a}
+.track{display:flex;height:34px;margin:18px 0 8px;gap:2px}.track i{display:block}.his{display:grid;gap:6px;margin-top:14px}
+@media(max-width:700px){.find{grid-template-columns:minmax(0,1fr)}.res{max-height:300px}}@media(max-width:1000px) and (min-width:701px){.find{gap:20px}}
+</style>
+<section role="tabpanel" id="v-schools" aria-labelledby="t-schools" hidden>
+<div class="head"><h1>Look up any school's history</h1></div>
+<div class="find"><div><div class="ctl"><input type="search" id="q" placeholder="School name or URN" aria-label="School name or URN" style="flex:1 1 200px"><select id="la" aria-label="Council area" style="flex:1 1 160px"></select><select id="ss" aria-label="Supplier now" style="flex:1 1 160px"></select></div><p class="sm mut" id="rc" style="margin-top:10px" aria-live="polite">Loading schools</p><ul class="res" id="res"></ul></div>
+<div class="panel" id="det"></div></div>
+</section>
+
+<style>
+.cos{display:flex;gap:8px;overflow-x:auto;margin-bottom:22px;scrollbar-width:none}.cos button{flex:none;min-height:44px;border:1px solid var(--ink);background:none;padding:0 14px}.cos button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pound{display:flex;height:64px;gap:2px;margin:12px 0 10px}.pound i{display:block}.pl{display:grid;gap:6px;font-size:15px}.pl div{display:grid;grid-template-columns:minmax(0,1fr) auto 3.6em;gap:14px;border-bottom:1px solid var(--line);padding-bottom:6px}.pl b{text-align:right}
+.yrs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end;height:190px;margin-top:14px}.yrs i{width:min(100%,88px)}.yrs div{display:flex;flex-direction:column;justify-content:end;height:100%}.yrs i{display:block;background:var(--s0);border-radius:4px 4px 0 0;min-height:2px}.yrs b{font-size:18px}.yrs span{font-size:14px;color:var(--mut);padding-top:6px;border-top:1px solid var(--ink)}
+.facts{margin:12px 0 0;padding:0;list-style:none}.facts li{padding:11px 0;border-bottom:1px solid var(--line)}.facts small{display:block;color:var(--mut);font-size:13px}
+</style>
+<section role="tabpanel" id="v-money" aria-labelledby="t-money" hidden>
+<div class="head"><h1 id="mo-title"></h1></div>
+<div class="cos" id="cos" role="group" aria-label="Company"></div>
+<div class="two"><div><h2 id="f1"></h2><p class="sm mut" id="f1s"></p><div id="flow"></div><h2 style="margin-top:32px" id="f2"></h2><div class="yrs" id="yrs"></div>
+<div class="scroll" style="margin-top:24px"><table id="fin"><thead></thead><tbody></tbody></table></div></div>
+<div><h2>What you need to know</h2><ul class="facts" id="facts"></ul></div></div>
+</section>
+<p class="sm mut" style="padding:0 0 calc(40px + env(safe-area-inset-bottom))"><span id="foot"></span></p>
+</main>
+<div class="tip" id="tip"></div>
+<style>
+.sheet{border:0;padding:0;margin:0 0 0 auto;width:min(480px,100vw);height:100dvh;max-height:none;background:var(--bg);color:var(--ink);overscroll-behavior:contain}.sheet[open]{animation:slide .3s cubic-bezier(.2,.8,.25,1)}@keyframes slide{from{transform:translateX(100%)}}.sheet::backdrop{background:rgb(20 20 19/.42)}
+.sh{position:sticky;top:0;z-index:1;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 14px 12px 24px;border-bottom:1px solid var(--line)}.sh button{width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1}
+.sb{padding:22px 24px calc(40px + env(safe-area-inset-bottom))}.sb h3{font-size:18px;font-weight:600;margin:0}.nowc{background:var(--plane);padding:16px 18px;margin-bottom:26px}.nowc.on{background:#c4f0c2;color:#141413}.nowc b{display:block;font-size:24px;font-weight:500;line-height:1.2;letter-spacing:-.01em}
+.bar{height:4px;background:var(--line);margin:12px 0 4px}.bar i{display:block;height:100%;background:#1f9d3a;transition:width .25s}
+.ck{list-style:none;margin:0 0 6px;padding:0}.ck li{border-bottom:1px solid var(--line);display:grid;grid-template-columns:44px minmax(0,1fr);align-items:start}.ck label{display:contents;cursor:pointer}.ck input{appearance:none;-webkit-appearance:none;width:26px;height:26px;margin:13px 0 0;border:2px solid var(--ink);display:grid;place-items:center}.ck input:checked{background:#1f9d3a;border-color:#1f9d3a}.ck input:checked::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}.ck span{padding:12px 0 2px;font-weight:600}.ck p{grid-column:2;margin:0 0 13px;font-size:15px;color:var(--mut)}.ck li:has(:checked) span{color:var(--mut);font-weight:400}
+.sb details{border-bottom:1px solid var(--line)}.sb summary{list-style:none;min-height:56px;display:flex;justify-content:space-between;align-items:center;font-weight:600;cursor:pointer}.sb summary::-webkit-details-marker{display:none}.sb summary::after{content:"+";font-size:24px;font-weight:400}.sb details[open] summary::after{content:"\2212"}.sb details>div{padding:0 0 18px}.sb details ul{margin:0;padding-left:20px}.sb details li{margin:0 0 8px}.sb .due:first-child{border-top:0}
+.job{border:1px solid var(--ink);padding:16px 18px;margin:0 0 26px;display:grid;gap:12px}.job.go{background:#c4f0c2;color:#141413;border-color:#c4f0c2}.job.go .btn{border-color:#141413}.job.go .mut{color:#2f4a2e}.job table td,.job table th{padding:6px 0}.job.go th{color:#2f4a2e}.job.go td,.job.go th{border-color:#8fc78c}.acts{display:flex;flex-wrap:wrap;gap:10px}.pick{position:relative;display:inline-grid;place-items:center;overflow:hidden}.pick:focus-within{outline:3px solid var(--s0);outline-offset:2px}.pick input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:60px}.it{border-top:1px solid var(--line);padding:16px 0;display:grid;gap:12px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ck .acts{grid-column:2;margin:0 0 14px}.ck .pick{padding:0 18px;font-weight:600}.ck .pick input,.ck .pick input:checked{width:100%;height:100%;margin:0;border:0;display:block}.cnt{background:var(--hot);color:#141413;padding:1px 9px;margin-left:8px;font-size:15px}
+</style>
+<dialog class="sheet" id="sheet" aria-labelledby="sh-t"><div class="sh"><h2 id="sh-t">Updates</h2><button id="sh-x" aria-label="Close">&times;</button></div><div class="sb">
+<div class="nowc" id="now"></div><div id="left"></div><div id="job" aria-live="polite"></div>
+<h3 id="ck-t"></h3><div class="bar"><i id="ck-b"></i></div><p class="sm mut" id="ck-n" aria-live="polite"></p><ul class="ck" id="ck"></ul>
+<details id="wq"><summary><span>Waiting for your approval<span class="cnt" id="wq-n" hidden></span></span></summary><div id="wq-b"></div></details>
+<details><summary>Weekly checks</summary><div id="wk"></div></details>
+<details><summary>Now and then</summary><div><ul><li><b>Scanned accounts:</b> when Arbor, The Key or SIMS file new ones, ask your AI to read them and draft the Money figures.</li><li><b>Big news:</b> when a supplier is sold, closes or renames a product, ask your AI to update its story and give a source.</li><li><b>Any change to the app:</b> check the build spec was updated in the same session.</li></ul></div></details>
+<details><summary>Next census dates</summary><div id="due"></div><p class="sm mut" style="margin-top:10px">GitHub also sends you a notification on these dates.</p></details>
+<details><summary>Next company accounts</summary><div><p class="sm mut">Estimated from last year's filing dates</p><table id="nxt"><tbody></tbody></table></div></details>
+<details><summary>This device</summary><div><div class="acts"><button class="btn" id="lk">Lock now</button><button class="btn" id="fg">Forget this device</button></div><p class="sm mut" id="ver" style="margin-top:12px"></p><div id="fg-c" hidden><p style="margin:14px 0 10px">This clears your passcode, token and the saved copy from this browser. Nothing on GitHub changes.</p><div class="acts"><button class="btn main" id="fg-y">Yes, forget it</button></div></div></div></details>
+</div></dialog>
+</div>
+<script>
+(async()=>{
+'use strict';
+// Device credential vault. Only the opt-in, non-exportable key goes in IndexedDB.
+async function openVault(id,title,fields,kind){
+ const name=id+'-vault-v1', enc=new TextEncoder(), bytes=s=>enc.encode(s);
+ const random=n=>crypto.getRandomValues(new Uint8Array(n));
+ const b64=x=>btoa(String.fromCharCode(...new Uint8Array(x)));
+ const raw=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+ const read=()=>localStorage.getItem(name);
+ let version=read(), key=null, data={}, busy=Promise.resolve(),closed=false;
+ const legacy=Object.fromEntries(fields.map(f=>[f,localStorage.getItem(f)]));
+ const old=JSON.parse(legacy[fields[0]]||'null');
+ const existing=kind==='m'?old?.hash:kind==='t'?old?.pass:null;
+ const saved=kind==='m'?localStorage.getItem('margins-remember')==='1':!!old?.remember;
+ const problem='Credential storage failed. Close other tabs, check available space and reload.';
+ async function derive(code,salt){
+  const material=await crypto.subtle.importKey('raw',bytes(code),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:raw(salt),iterations:600000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+ }
+ async function decrypt(k,v){
+  const r=JSON.parse(v);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw(r.iv),additionalData:bytes(name)},k,raw(r.box))));
+ }
+ function device(op,k){
+  return new Promise((resolve,reject)=>{
+   const req=indexedDB.open(name,1);
+   req.onupgradeneeded=()=>req.result.createObjectStore('keys');
+   req.onerror=req.onblocked=()=>reject(Error(problem));
+   req.onsuccess=()=>{
+    const db=req.result;
+    try{
+     const tx=db.transaction('keys',op==='get'?'readonly':'readwrite'),st=tx.objectStore('keys');
+     const q=op==='get'?st.get('key'):op==='put'?st.put(k,'key'):st.delete('key');
+     tx.oncomplete=()=>{db.close();resolve(q.result)};
+     tx.onabort=()=>{db.close();reject(Error(problem))};
+    }catch(e){db.close();reject(e)}
+   };
+  });
+ }
+ function check(){if(closed||version!==read())throw Error(problem)}
+ function queue(fn){const task=busy.then(fn);busy=task.catch(()=>{});return task}
+ async function write(next,code,remember){
+  check();
+  const before=version, prev=JSON.parse(before||'null');
+  const salt=code?b64(random(16)):prev.salt, k=code?await derive(code,salt):key;
+  const iv=random(12),plain=JSON.stringify(next);
+  const box=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:bytes(name)},k,bytes(plain));
+  const v=JSON.stringify({salt,iv:b64(iv),box:b64(box),remember:remember??prev?.remember??false});
+  if(JSON.stringify(await decrypt(k,v))!==plain)throw Error(problem);
+  check();
+  localStorage.setItem(name,v);
+  try{
+   if(read()!==v||JSON.stringify(await decrypt(k,read()))!==plain||read()!==v)throw Error(problem);
+  }catch(e){
+   if(read()===v){if(before)localStorage.setItem(name,before);else localStorage.removeItem(name)}
+   throw e;
+  }
+  key=k;version=v;data=JSON.parse(plain);
+  if(code||remember!==undefined){
+   try{if(JSON.parse(v).remember)await device('put',key);else if(prev?.remember)await device('delete')}
+   catch(e){alert('Credentials are encrypted. Device storage is unavailable, so you may need to unlock again.')}
+  }
+ }
+ function put(field,value,code,remember){
+  const copy=JSON.parse(JSON.stringify(value));
+  return queue(()=>write({...data,[field]:copy},code,remember));
+ }
+ async function lock(erase=false){
+  await busy;check();
+  if(erase){closed=true;localStorage.removeItem(name)}
+  else if(JSON.parse(version).remember){
+   // Invalidate automatic unlocking even if device storage is unavailable.
+   localStorage.setItem(name,JSON.stringify({...JSON.parse(version),remember:false}));closed=true;
+  }else closed=true;
+  key=null;data={};
+  document.documentElement.style.visibility='hidden';try{await device('delete')}catch(e){alert('Device storage could not be cleared. Check browser storage permissions.')}
+  location.reload();
+ }
+ const api={get:f=>data[f],put,lock,change:code=>queue(()=>write(data,code,false))};
+ const sync=()=>{if(!closed&&version!==read()){closed=true;document.documentElement.style.visibility='hidden';location.reload()}};
+ window.addEventListener('storage',e=>{if(e.key===name||e.key===null)sync()});
+ window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+ if(!version&&!old&&kind==='t')return api;
+ const page=document.createElement('dialog');
+ page.id='credentialGate';
+ const create=!version&&!existing;
+ page.innerHTML=''+
+ '<form><h1>'+title+'</h1><p>'+
+ (create?'Create a passcode to encrypt your credentials on this device. Keep it somewhere safe.':version?'Enter your passcode to unlock this device.':'Enter your existing passcode once to encrypt your saved credentials on this device.')+
+ '</p><label>Passcode<input required type="password" id="vCode" autocomplete="'+(create?'new-password':'current-password')+'"></label>'+
+ (create?'<label>Confirm passcode<input required type="password" id="vAgain" autocomplete="new-password"></label>':'')+
+ '<label class="chk"><input type="checkbox" id="vTrust">Keep unlocked on this device</label><p role="alert" class="err"></p><button type="submit" class="btn main">'+(create?'Set passcode':version?'Unlock':'Encrypt and unlock')+'</button></form>';
+ document.body.append(page);page.oncancel=e=>e.preventDefault();page.showModal();
+ const find=s=>page.querySelector(s), trust=find('#vTrust'),msg=find('[role=alert]');
+ trust.checked=!version&&saved;
+ function clean(){
+  for(const f of fields)if(localStorage.getItem(f)===legacy[f])localStorage.removeItem(f);
+  if(kind==='m'){localStorage.removeItem('margins-remember');sessionStorage.removeItem('margins-open')}
+  if(kind==='t')sessionStorage.removeItem(id+'-unlocked');
+ }
+ async function finish(){
+  if(!version||version!==read())throw Error(problem);
+  if(fields.some(f=>legacy[f]!==null)){
+   for(const f of fields){
+    if(legacy[f]===null||kind==='m'&&f===fields[0])continue;
+    const obj=JSON.parse(legacy[f]);
+    if(kind==='t'){delete obj.pass;delete obj.salt;delete obj.remember}
+    if(JSON.stringify(obj)!==JSON.stringify(data[f]))throw Error('Older settings differ. Close older versions before trying again. Both copies have been kept.');
+   }
+   clean();
+  }
+  page.close();page.remove();return api;
+ }
+ if(version&&JSON.parse(version).remember){
+  try{const k=await device('get');if(k){data=await decrypt(k,version);key=k;return await finish()}}catch(e){}
+ }
+ find('#vCode').focus();
+ return new Promise(resolve=>{
+  find('form').onsubmit=async e=>{
+   e.preventDefault();const btn=find('button');if(btn.disabled)return;
+   btn.disabled=true;msg.textContent='';
+   let code=find('#vCode').value;
+   if(kind==='m')code=code.trim();
+   try{
+    if(!code||create&&(code.length<8||code!==find('#vAgain').value))throw Error('Use at least eight characters and enter the same passcode twice.');
+    check();
+    if(version){
+     const k=await derive(code,JSON.parse(version).salt);
+     try{data=await decrypt(k,version)}catch(e){throw Error('Incorrect passcode or unreadable vault. Your saved copy is unchanged.')}
+     key=k;
+     if(trust.checked!==JSON.parse(version).remember||trust.checked)await write(data,null,trust.checked);
+    }else{
+     if(existing){
+      const digest=await crypto.subtle.digest('SHA-256',bytes(old.salt+(kind==='m'?':':'')+code));
+      if(Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')!==existing)throw Error('Incorrect passcode. Try again.');
+     }
+     const initial={};
+     for(const f of fields)if(legacy[f]!==null&&!(kind==='m'&&f===fields[0]))initial[f]=JSON.parse(legacy[f]);
+     if(kind==='t'){const c=initial[fields[0]];delete c.pass;delete c.salt;delete c.remember}
+     await write(initial,code,trust.checked);
+    }
+    resolve(await finish());
+   }catch(err){msg.textContent=err.name==='Error'?err.message:problem;find('#vCode').value='';find('#vCode').focus()}
+   finally{btn.disabled=false}
+  };
+ });
+}
+
+const BUILD='2026-12-23.1',REPO='olaojo15/mis-tracker-data',KC='mt-config';
+const el=i=>document.getElementById(i),show1=i=>['door','setup','load'].forEach(k=>el(k).hidden=k!==i);
+const vault=await openVault('mt','MIS Tracker',[KC],'t');let cfg=vault.get(KC);
+/* ---------- private data on GitHub ---------- */
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function gh(path,o={},c=cfg){
+ let r;try{r=await fetch('https://api.github.com/repos/'+REPO+path,{cache:'no-store',...o,headers:{Accept:o.raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',Authorization:'Bearer '+c.token}})}catch{throw Object.assign(Error('GitHub can’t be reached. Check your connection.'),{off:1})}
+ if(r.ok)return r;
+ throw Object.assign(Error(r.status===401?'GitHub didn’t accept the token. It may have expired.':r.status===403?'The token isn’t allowed to do that. It needs Contents: read and write.':r.status===404?'That wasn’t found. Check the token covers mis-tracker-data.':'GitHub replied with an error ('+r.status+').'),{status:r.status});
+}
+const p8=p=>'/contents/'+p.split('/').map(encodeURIComponent).join('/');
+const get=async p=>{try{return await(await gh(p8(p),{raw:1})).json()}catch(e){if(e.status===404)return null;throw e}};
+const b64=b=>{let s='';for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode(...b.subarray(i,i+32768));return btoa(s)};
+async function put(p,body,msg,over){const content=b64(typeof body==='string'?new TextEncoder().encode(body):body);
+ for(let i=0;;i++){let sha;if(over)try{sha=(await(await gh(p8(p))).json()).sha}catch(e){if(e.status!==404)throw e}
+  try{return await gh(p8(p),{method:'PUT',body:JSON.stringify({message:msg,content,sha})})}catch(e){if(e.status!==409||i>4)throw e;await sleep(700*(i+1))}}}
+/* A saved copy for quick starts, locked with a key that only the passcode vault holds */
+const store=(op,k,v)=>new Promise((ok,no)=>{const q=indexedDB.open('mt-cache',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onerror=()=>no(q.error);q.onsuccess=()=>{const d=q.result,t=d.transaction('f',op==='get'?'readonly':'readwrite'),s=t.objectStore('f'),r=op==='get'?s.get(k):op==='put'?s.put(v,k):s.clear();t.oncomplete=()=>{d.close();ok(r.result)};t.onabort=()=>{d.close();no(t.error)}}});
+const ckey=()=>crypto.subtle.importKey('raw',Uint8Array.from(atob(cfg.ck),c=>c.charCodeAt(0)),'AES-GCM',false,['encrypt','decrypt']);
+async function cached(n){try{const r=await store('get',n);if(!r)return;return{v:r.v,d:JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:r.iv},await ckey(),r.box)))}}catch{}}
+async function keep(n,v,d){try{const iv=crypto.getRandomValues(new Uint8Array(12));await store('put',n,{v,iv,box:await crypto.subtle.encrypt({name:'AES-GCM',iv},await ckey(),new TextEncoder().encode(JSON.stringify(d)))})}catch{}}
+let VER=null;
+async function file(n){const c=await cached(n);if(c&&(!VER||c.v===VER.v))return c.d;const d=await get('build/'+n);if(!d)throw Error('The data hasn’t been built yet.');await keep(n,VER?.v,d);return d}
+/* ---------- self-update: bump BUILD here and in version.json together ---------- */
+async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).build;if(!v||v===BUILD||sessionStorage.getItem('mt-upd')===v||document.querySelector('dialog[open]')||!el('setup').hidden)return;sessionStorage.setItem('mt-upd',v);location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}catch{}}
+async function boot(){show1('load');
+ try{try{VER=await get('build/version.json')}catch(e){if(!e.off)throw e}const D=await file('core.json');startApp(D)}
+ catch(e){el('load').innerHTML='<p style="margin-bottom:14px"></p><button class="btn main">Try again</button> <button class="btn">Set up again</button>';el('load').querySelector('p').textContent=e.message;const b=el('load').querySelectorAll('button');b[0].onclick=()=>location.reload();b[1].onclick=()=>vault.lock(true)}}
+el('own').onclick=()=>{show1('setup');el('sP').focus()};
+el('setupF').onsubmit=async e=>{e.preventDefault();const b=el('sB'),er=el('sE');er.textContent='';
+ if(el('sP').value.length<8||el('sP').value!==el('sP2').value){er.textContent='Use at least 8 characters, and type the same passcode twice.';return}
+ b.disabled=true;b.textContent='Checking';
+ try{const c={token:el('sT').value.trim(),ck:b64(crypto.getRandomValues(new Uint8Array(32)))},r=await(await gh('',{},c)).json();if(!r.private)throw Error('The data repository is not private. Make it private before you go on.');
+  await vault.put(KC,c,el('sP').value,el('sR').checked);cfg=c;el('setupF').reset();boot()}catch(x){er.textContent=x.message}finally{b.disabled=false;b.textContent='Check and save'}};
+if(cfg?.token)boot();else show1('door');
+checkUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
+
+function startApp(D){
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),fmt=n=>Math.round(n).toLocaleString('en-GB'),A=D.AGG,C=A.census,S=A.suppliers,TN={1:'Spring',2:'Summer',3:'Autumn'};
+const lab=c=>TN[c[5]]+' '+c.slice(0,4),xOf=c=>+c.slice(0,4)+({1:.05,2:.38,3:.76})[c[5]],G=['SIMS','Arbor','Bromcom','RM Integris','ScholarPack','Advanced Learning','All others'],gi=i=>i<6?i:6,col=g=>`var(--s${g})`,L=C.length-1,YA=Math.max(0,C.indexOf((C[L].slice(0,4)-1)+C[L].slice(4))),K=D.CONTENT,ST=D.STATS,XE=xOf(C[L])+.14,LY=C[L].slice(0,4),low=c=>lab(c).toLowerCase(),day=x=>new Date(x+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+const tip=$('tip'),showTip=(e,h)=>{tip.innerHTML=h;tip.style.display='block';const w=tip.offsetWidth,H=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,e.clientX+16))+'px';tip.style.top=Math.max(8,Math.min(innerHeight-H-8,e.clientY-H/2))+'px'},hide=()=>tip.style.display='none';
+const grp=(c,p)=>{const o=Array(7).fill(0);A.count[c].forEach((r,k)=>{if(p<0||p==k)r.forEach((n,s)=>o[gi(s)]+=n)});return o};
+let ph=-1,share=true,ser=[];
+/* line chart: fills the screen in landscape */
+const tall=v=>innerWidth>900?Math.max(300,Math.min(560,innerHeight-(v.getBoundingClientRect().top+scrollY)-(v.id==='line'?62:44))):innerWidth>600?480:360;
+function lines(svg,o){const W=svg.clientWidth;if(!W)return;const H=o.h||tall(svg),m={l:o.h?52:44,r:o.h?14:W>560?128:106,t:14,b:28},[x0,x1]=o.x,Y=o.max,X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),y=v=>H-m.b-v/Y*(H-m.t-m.b);let h='';
+ for(const t of o.ticks)h+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(t)+4}" text-anchor="end">${o.f(t)}</text>`;
+ const st=W<460||o.h?4:2;for(let q=Math.ceil(x0);q<=x1;q+=st)h+=`<text x="${X(q)}" y="${H-6}" text-anchor="middle">${q}</text>`;
+ o.bands?.forEach(b=>h+=`<path d="M${b.p.map(q=>X(q[0])+' '+y(q[2])).join('L')}L${[...b.p].reverse().map(q=>X(q[0])+' '+y(Math.max(0,q[1]))).join('L')}Z" fill="${b.c}" opacity=".16"/>`);
+ o.s.forEach(s=>h+=`<path d="M${s.p.map(q=>X(q[0]).toFixed(1)+' '+y(q[1]).toFixed(1)).join('L')}" fill="none" ${s.d?'':'pathLength="1"'} stroke="${s.c}" stroke-width="${s.w||2.5}" stroke-linejoin="round" ${s.d?'stroke-dasharray="6 5"':''}/>`);
+ let E=o.s.filter(s=>s.n).map(s=>({n:s.n,c:s.c,v:s.p.at(-1)[1],y:y(s.p.at(-1)[1]),x:X(s.p.at(-1)[0])})).sort((a,b)=>a.y-b.y);for(let i=1;i<E.length;i++)if(E[i].y-E[i-1].y<18)E[i].y=E[i-1].y+18;for(let i=E.length-1,lim=H-m.b;i>=0;i--){if(E[i].y>lim)E[i].y=lim;lim=E[i].y-18}
+ E.forEach(e=>h+=`<circle cx="${e.x}" cy="${y(e.v)}" r="4.5" fill="${e.c}" stroke="var(--bg)" stroke-width="2"/><text class="lab" x="${W-m.r+12}" y="${e.y+4}">${e.n} ${o.f(e.v)}</text>`);
+ h+=`<line id="${svg.id}-x" y1="${m.t}" y2="${H-m.b}" stroke="var(--ink)" visibility="hidden"/>`;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';svg.innerHTML=h;
+ const cr=$(svg.id+'-x');svg.onpointermove=e=>{const v=x0+(e.clientX-svg.getBoundingClientRect().left-m.l)/(W-m.l-m.r)*(x1-x0),b=o.hit(v);if(!b)return;cr.setAttribute('x1',X(b.x));cr.setAttribute('x2',X(b.x));cr.setAttribute('visibility','visible');showTip(e,b.h)};svg.onpointerleave=()=>{cr.setAttribute('visibility','hidden');hide()}}
+const near=v=>C.reduce((b,c,i)=>Math.abs(xOf(c)-v)<Math.abs(xOf(C[b])-v)?i:b,0);
+function drawLine(){const f=v=>share?Math.round(v)+'%':fmt(v),val=(r,g)=>{const t=r.reduce((a,b)=>a+b,0);return share?(t?r[g]/t*100:0):r[g]};const mx=Math.max(...ser.flatMap(r=>r.map((_,g)=>val(r,g)))),stp=share?20:[50,100,200,500,1000,2000,5000].find(s=>mx/s<=5)||5000,top=share?100:Math.ceil(mx/stp)*stp,tk=[];for(let t=0;t<=top;t+=stp)tk.push(t);
+ lines($('line'),{x:[2010.6,XE],max:top,ticks:tk,f,s:G.map((n,g)=>({n:[0,1,2].includes(g)?n:'',c:col(g),p:ser.map((r,i)=>[xOf(C[i]),val(r,g)])})),hit:v=>{const i=near(v),r=ser[i],t=r.reduce((a,b)=>a+b,0);return{x:xOf(C[i]),h:`<b>${lab(C[i])}</b><br>`+G.map((n,g)=>[n,g,r[g]]).filter(q=>q[2]).sort((a,b)=>b[2]-a[2]).map(q=>`<i class="key" style="background:${col(q[1])}"></i>${q[0]}: ${fmt(q[2])} (${(q[2]/t*100).toFixed(1)}%)`).join('<br>')}}})}
+function dash(){ser=C.map((_,i)=>grp(i,ph));const n=ser[L],o=ser[YA],t=a=>a.reduce((x,y)=>x+y,0),fi=ser.findIndex(r=>t(r)),f=ser[fi],pc=(a,g)=>t(a)?a[g]/t(a)*100:0,nm=ph<0?'schools':A.phases[ph].toLowerCase()+(ph===4?'s':' schools');
+ const ld=n.indexOf(Math.max(...n.slice(0,6)));$('d-title').textContent=`SIMS has gone from ${Math.round(pc(f,0))}% of ${nm} to ${Math.round(pc(n,0))}%${fi?' since '+C[fi].slice(0,4):''}${ld?`. ${G[ld]} now leads with ${Math.round(pc(n,ld))}%`:', but still leads'}`;
+ const mv=A.flows[L].reduce((a,q)=>a+q[2],0),sg=v=>(v>0?'+':v<0?'−':'')+fmt(Math.abs(v)),pp=g=>{const d=pc(n,g)-pc(o,g);return(d>0?'up ':'down ')+Math.abs(d).toFixed(1)+' points in a year'};
+ $('kpis').innerHTML=[[1,'Arbor'],[0,'SIMS'],[2,'Bromcom']].map(([g,k])=>`<div${g===ld?' class="lead"':''}><p>${k}</p><p class="big">${pc(n,g).toFixed(1)}%</p><p class="sm mut">${fmt(n[g])} schools<br>${pp(g)}</p></div>`).join('')+`<div><p>Changed supplier</p><p class="big">${fmt(mv)}</p><p class="sm mut">schools of every type,<br>${C[L].slice(0,4)===C[L-1].slice(0,4)?TN[C[L-1][5]].toLowerCase():low(C[L-1])} to ${low(C[L])}</p></div>`;
+ $('chg-s').textContent=`Schools gained or lost, ${low(C[YA])} to ${low(C[L])}`;$('c-title').textContent=share?`Share of ${nm} by supplier`:`Number of ${nm} by supplier`;$('leg').innerHTML=G.map((x,g)=>`<span><i class="key" style="background:${col(g)}"></i>${x}</span>`).join('');
+ const d=G.map((x,g)=>[x,g,n[g]-o[g]]).filter(q=>q[2]||q[1]<3).sort((a,b)=>b[2]-a[2]),mx=Math.max(1,...d.map(q=>Math.abs(q[2])));$('chg').innerHTML=d.map(([x,g,v])=>`<div class="r"><span>${x}</span><span class="div"><i class="${v<0?'n':''}" style="background:${col(g)};width:${Math.abs(v)/mx*50}%;${v<0?'right':'left'}:50%"></i></span><span class="v">${sg(v)}</span></div>`).join('');drawLine()}
+$('ph').innerHTML='<option value="-1">All schools</option>'+A.phases.slice(0,6).map((p,i)=>`<option value="${i}">${p}</option>`).join('');$('ph').onchange=e=>{ph=+e.target.value;dash()};
+const meas=v=>{share=v;$('m-share').setAttribute('aria-pressed',v);$('m-n').setAttribute('aria-pressed',!v);dash()};$('m-share').onclick=()=>meas(true);$('m-n').onclick=()=>meas(false);
+$('mv').innerHTML=C.map((c,i)=>i?`<option value="${i}">${lab(c)}</option>`:'').reverse().join('');$('mv').value=A.flows.map((f,i)=>[f.reduce((a,q)=>a+q[2],0),i]).sort((a,b)=>b[0]-a[0])[0][1];
+const moves=()=>{const i=+$('mv').value,F=A.flows[i],t=F.reduce((a,q)=>a+q[2],0);$('mv-title').textContent=`${fmt(t)} schools changed supplier between ${lab(C[i-1]).toLowerCase()} and ${lab(C[i]).toLowerCase()}`;$('mvt').tBodies[0].innerHTML=F.slice(0,8).map(([a,b,n])=>`<tr><td><i class="key" style="background:${col(gi(a))}"></i>${esc(S[a])}</td><td style="text-align:left"><i class="key" style="background:${col(gi(b))}"></i>${esc(S[b])}</td><td>${fmt(n)}</td><td>${(n/t*100).toFixed(0)}%</td></tr>`).join('')};$('mv').onchange=moves;
+
+/* market */
+const cv=$('cv'),cx=cv.getContext('2d'),PER=20,all=C.map((_,i)=>grp(i,-1).map(n=>Math.round(n/PER))),still=matchMedia('(prefers-reduced-motion:reduce)');let dots=[],cur=0,timer=0,raf=0,W=0,HH=0;
+const LH=44,mx=G.map((_,g)=>Math.sqrt(Math.max(...all.map(r=>r[g]))+.5));let SP=5,cell=[];
+/* every supplier keeps a space big enough for its largest ever cluster, with its label fixed at the top */
+function plan(){const n=W<700||HH>W*.86,rows=n?[[[0],[1]],[[2],[3],[4]],[[5],[6]]]:[[[0],[1],[2],[3,5],[4,6]]],lw=n?74:100,gap=n?10:24;
+ for(SP=9;SP>1.5;SP-=.05){const w=r=>r.reduce((a,c)=>a+Math.max(lw,...c.map(g=>2*mx[g]*SP+8))+gap,gap),h=r=>Math.max(...r.map(c=>c.reduce((a,g)=>a+LH+2*mx[g]*SP+26,0)));if(rows.every(r=>w(r)<=W)&&rows.reduce((a,r)=>a+h(r),12)<=HH)break}
+ let y=14;cell=[];for(const r of rows){const cw=r.map(c=>Math.max(lw,...c.map(g=>2*mx[g]*SP+8))),sp=(W-cw.reduce((a,b)=>a+b,0))/(r.length+1);let x=sp,H=0;r.forEach((c,i)=>{let yy=y;c.forEach((g,k)=>{if(k)yy=Math.max(yy,y+LH+26+2*SP*Math.max(...r.filter(q=>q[1]!=null).map(q=>mx[q[0]])));cell[g]=[x+cw[i]/2,yy];yy+=LH+2*mx[g]*SP+26});H=Math.max(H,yy-y);x+=cw[i]+sp});y+=H}const up=Math.max(0,(HH-y+12)/2);cell.forEach(c=>c[1]+=up)}
+const pos=()=>cell.map(([x,y],g)=>[x,y+LH+SP*Math.sqrt(all[cur][g]+.5)+4]);
+const caps=K.captions;$('sc').max=L;
+const capAt=i=>{for(let k=i;k>=0;k--){const t=caps[C[k]];if(t)return t}return''};
+function slots(){const P=pos(),sp=SP,ix=Array(7).fill(0);for(const d of dots){const k=ix[d.g]++,r=sp*Math.sqrt(k+.5),a=k*2.39996;d.tx=P[d.g][0]+r*Math.cos(a);d.ty=P[d.g][1]+r*Math.sin(a)}}
+function setTo(i,jump){const step=i===cur+1;cur=i;const n=all[i],have=Array(7).fill(0);dots.forEach(d=>have[d.g]++);if(step){const f={};A.flows[i].forEach(([a,b,c])=>{a=gi(a);b=gi(b);if(a!==b)f[a+','+b]=(f[a+','+b]||0)+c});for(const [k,c] of Object.entries(f).sort((x,y)=>y[1]-x[1])){const [a,b]=k.split(',').map(Number);let m=Math.min(Math.round(c/PER),have[a]-n[a],n[b]-have[b]);for(let z=dots.length-1;z>=0&&m>0;z--){const d=dots[z];if(d.g===a&&!d.mv){d.g=b;d.mv=1;have[a]--;have[b]++;m--}}}}const need=[];n.forEach((v,g)=>{for(let k=have[g];k<v;k++)need.push(g)});
+ for(let k=dots.length-1;k>=0;k--){const d=dots[k];if(have[d.g]>n[d.g]){have[d.g]--;if(need.length){d.g=need.shift();d.t=0;d.mv=1}else dots.splice(k,1)}}
+ while(need.length){const g=need.shift(),P=pos()[g];dots.push({g,x:P[0],y:P[1],t:0})}
+ slots();dots.forEach(d=>{d.sx=d.x??d.tx;d.sy=d.y??d.ty;d.t=0;if(jump||still.matches){d.x=d.tx;d.y=d.ty;d.t=1;d.mv=0}});$('sc').value=i;$('yr').textContent=lab(C[i]);$('cap').textContent=capAt(i);cancelAnimationFrame(raf);last=performance.now();loop(last)}
+let last=0;function loop(t){const dt=(t-last)/(+$('sp').value*.85);last=t;let go=false;for(const d of dots)if(d.t<1){d.t=Math.min(1,d.t+Math.max(.001,dt));const e=d.t<.5?4*d.t**3:1-((-2*d.t+2)**3)/2;d.x=d.sx+(d.tx-d.sx)*e;d.y=d.sy+(d.ty-d.sy)*e-(d.mv?Math.sin(Math.PI*e)*HH*.06:0);if(d.t>=1)d.mv=0;go=true}paint();if(go)raf=requestAnimationFrame(loop)}
+let pal=[],inkC='',mutC='',planeC='';const res=()=>{const s=document.createElement('span');document.body.append(s);const g=v=>{s.style.color=v;return getComputedStyle(s).color};pal=G.map((_,i)=>g(col(i)));inkC=g('var(--ink)');mutC=g('var(--mut)');planeC=g('var(--plane)');s.remove()};
+function paint(){cx.clearRect(0,0,W,HH);const r=Math.max(1.5,SP*.42);for(let g=0;g<7;g++){cx.fillStyle=pal[g];cx.beginPath();for(const d of dots)if(d.g==g){cx.moveTo(d.x+r,d.y);cx.arc(d.x,d.y,r,0,7)}cx.fill()}
+ const n=grp(cur,-1),t=n.reduce((a,b)=>a+b,0);cx.textAlign='center';G.forEach((x,g)=>{const [X,y]=cell[g],nm=g==5?'Advanced':x;cx.font=`600 ${g<3?17:14}px "Hanken Grotesk",sans-serif`;const w=Math.max(50,cx.measureText(nm).width)+12;cx.fillStyle=planeC;cx.fillRect(X-w/2,y-2,w,LH);cx.fillStyle=inkC;cx.fillText(nm,X,y+15);cx.fillStyle=mutC;cx.font='14px "Hanken Grotesk",sans-serif';cx.fillText(n[g]?(n[g]/t*100).toFixed(n[g]/t<.1?1:0)+'%':'none',X,y+34)})}
+function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;const d=Math.min(2,devicePixelRatio||1);W=w;HH=h;cv.width=w*d;cv.height=h*d;cx.setTransform(d,0,0,d,0,0);res();plan();setTo(cur,true)}
+window.__chk=()=>{const o=[];all.forEach((_,i)=>{setTo(i,true);const r=SP*.42;dots.forEach(d=>{cell.forEach(([X,y],g)=>{if(d.y-r<y+LH-4&&d.y+r>y-2&&Math.abs(d.x-X)<56)o.push([i,g,d.g])});if(d.x<r||d.x>W-r||d.y>HH-r)o.push([i,'edge',d.g])})});return o};
+const stop=()=>{clearInterval(timer);timer=0;$('go').textContent='Play'},play=()=>{if(timer)return stop();if(cur>=L)setTo(0,true);$('go').textContent='Pause';const tick=()=>{if(cur>=L)return stop();setTo(cur+1)};tick();timer=setInterval(tick,+$('sp').value)};$('go').onclick=play;$('sc').oninput=e=>{stop();setTo(+e.target.value)};$('sp').onchange=()=>{if(timer){stop();play()}};
+
+/* forecast */
+const FC=D.FC,FY=FC.year;function drawFc(){const nm=['SIMS','Arbor','Bromcom'],h=nm.map((_,g)=>C.map((c,i)=>{const r=grp(i,-1);return[xOf(c),r[g]/r.reduce((a,b)=>a+b,0)*100]}).filter(q=>q[0]>=2018));
+ lines($('fc'),{x:[2018,FY+3.9],max:100,ticks:[0,20,40,60,80,100],f:v=>Math.round(v)+'%',bands:nm.map((n,g)=>({c:col(g),p:[[...h[g].at(-1),h[g].at(-1)[1]],...FC.fc[n].map(q=>[q[0]+.76,q[1]-q[3],Math.min(100,q[1]+q[3])])]})),s:nm.flatMap((n,g)=>[{c:col(g),p:h[g]},{n,c:col(g),d:1,p:[h[g].at(-1),...FC.fc[n].map(q=>[q[0]+.76,q[1]])]}]),hit:v=>{if(v>XE+.3){const k=Math.min(2,Math.max(0,Math.round(v-.76)-FY-1));return{x:FY+1.76+k,h:`<b>Autumn ${FY+1+k}, forecast</b><br>`+nm.map((n,g)=>{const q=FC.fc[n][k];return`<i class="key" style="background:${col(g)}"></i>${n}: ${Math.round(q[1])}% (${Math.max(0,Math.round(q[1]-q[3]))} to ${Math.min(100,Math.round(q[1]+q[3]))}%)`}).join('<br>')}}const i=near(v),r=grp(i,-1),t=r.reduce((a,b)=>a+b,0);return{x:xOf(C[i]),h:`<b>${lab(C[i])}</b><br>`+nm.map((n,g)=>`<i class="key" style="background:${col(g)}"></i>${n}: ${(r[g]/t*100).toFixed(1)}%`).join('<br>')}}});
+ $('fleg').innerHTML=nm.map((x,g)=>`<span><i class="key" style="background:${col(g)}"></i>${x}</span>`).join('')}
+{const s=FC.fc.SIMS[0],r=grp(L,-1),n=r[0]/r.reduce((a,b)=>a+b,0)*100;$('fo-t').textContent=`If last year's switching carries on, SIMS ${s[1]<n-.5?'falls':s[1]>n+.5?'rises':'stays'} ${s[1]<n-.5||s[1]>n+.5?'to':'at'} about ${Math.round(s[1])}% by autumn ${s[0]}`;$('fo-m').textContent=K.forecastMiss||'';
+ $('fo-n').innerHTML=(K.forecastNotes||[]).map(q=>`<div class="note${q.hot?' hot':''}"><h2>${esc(q.h)}</h2><p>${esc(q.p)}${q.u?` <a href="${esc(q.u)}" target="_blank" rel="noopener">${esc(q.t)}</a>`:''}</p></div>`).join('');$('lal-s').textContent=`Share of each council area's SIMS schools that left between autumn ${FY-1} and autumn ${FY}.`;
+ $('fo-p').textContent=ST.trust>ST.plain?`Knowing a school's academy trust makes a real difference. Of the 10% of SIMS schools rated most likely to leave, ${ST.trust}% had left by autumn ${ST.year}, against ${ST.left}% of all SIMS schools. Without trusts, the same method managed ${ST.plain}%. See the watch list under Trusts.`:`Knowing a school's academy trust didn't help this year. Of the 10% of SIMS schools rated most likely to leave, ${ST.trust}% had left by autumn ${ST.year}, against ${ST.plain}% without trusts and ${ST.left}% of all SIMS schools.`}
+$('tst').tBodies[0].innerHTML=FC.test.map(([y,p,a])=>`<tr><td>${y}</td><td>${p.toFixed(1)}%</td><td>${a.toFixed(1)}%</td><td>${Math.abs(p-a).toFixed(1)}</td></tr>`).join('');
+const LAR=D.LAL.filter(q=>q[1]>=20).map(q=>[A.la[q[0]]||q[0],q[2]/q[1],q[2],q[1],S?q[4]:'']).sort((a,b)=>b[1]-a[1]).slice(0,10);$('lal').innerHTML=LAR.map(q=>`<div class="lar"><span>${esc(q[0])}</span><span class="b"><i style="width:${q[1]*100}%"></i></span><span>${Math.round(q[1]*100)}% <span class="mut sm">(${q[2]} of ${q[3]})</span></span></div>`).join('');
+
+/* schools */
+let SCH=null,sel=-1;const names=[...S.slice(0,-1),'Not reported or unrecognised',...D.SUP.map(u=>u.n).filter(n=>!S.includes(n))],dec=r=>{const o=[];for(let i=0;i<r.length;i+=2)o.push([r.charCodeAt(i)-65,r.charCodeAt(i+1)-48]);return o};
+$('la').innerHTML='<option value="">All councils</option>'+Object.entries(A.la).sort((a,b)=>a[1].localeCompare(b[1])).map(([k,v])=>`<option value="${esc(k)}">${esc(v)}</option>`).join('');
+function find(){if(!SCH)return;const q=$('q').value.trim().toLowerCase(),l=$('la').value,z=$('ss').value,m=[];let n=0;SCH.forEach((s,i)=>{if((!l||s[2]===l)&&(z===''||s[5].charCodeAt(s[5].length-2)-65===+z)&&(!q||s[1].toLowerCase().includes(q)||String(s[0]).startsWith(q))){n++;if(m.length<60)m.push(i)}});$('rc').textContent=n?`${fmt(n)} school${n===1?'':'s'}${n>60?', showing the first 60':''}`:'No schools match. Try part of the name.';$('res').innerHTML=m.map(i=>{const s=SCH[i],c=dec(s[5]).at(-1)[0];return`<li><button data-i="${i}" aria-current="${i===sel}"><span>${esc(s[1])}<br><span class="sm mut">${esc(A.la[s[2]])}, ${esc(A.phases[s[3]].toLowerCase())}</span></span><span class="sm"><i class="key" style="background:${col(gi(c))}"></i>${esc(names[c])}</span></button></li>`}).join('')}
+function open1(i){sel=i;const s=SCH[i],r=dec(s[5]),st=r[0][1],sp=C.length-st;$('det').innerHTML=`<h2>${esc(s[1])}</h2><p class="mut">${esc(A.la[s[2]])} · ${esc(A.phases[s[3]])} · ${s[4]!=null?fmt(s[4])+' pupils · ':''}URN ${esc(s[0])}</p>${TOF[i]!=null?`<p class="sm">Trust: <button id="to-t" style="background:none;border:0;padding:0;min-height:32px;text-decoration:underline;text-underline-offset:3px;text-align:left">${esc(TR[TOF[i]][0])}</button></p>`:''}<div class="track">${r.map((q,k)=>`<i style="flex:${(r[k+1]?.[1]??C.length)-q[1]};background:${col(gi(q[0]))}"></i>`).join('')}</div><div class="sm mut" style="display:flex;justify-content:space-between"><span>${lab(C[st])}</span><span>${lab(C[L])}</span></div><div class="his">${r.map((q,k)=>`<p><i class="key" style="background:${col(gi(q[0]))}"></i><b>${esc(names[q[0]])}</b> ${k?`from ${lab(C[q[1]]).toLowerCase()}`:`when first recorded, ${lab(C[q[1]]).toLowerCase()}`}</p>`).join('')}</div><p class="sm mut" style="margin-top:16px">${r.length>1?`Has changed supplier ${r.length-1} time${r.length>2?'s':''}.`:'Has never changed supplier in this data.'}</p>`;if($('to-t'))$('to-t').onclick=()=>goTrust(TOF[i]);document.querySelectorAll('#res button').forEach(b=>b.setAttribute('aria-current',+b.dataset.i===i))}
+$('ss').innerHTML='<option value="">All suppliers</option>'+names.map((n,i)=>[n,i]).filter(([n,i])=>i===S.length-1||D.SUP.find(u=>u.n===n)?.c[L]).map(([n,i])=>`<option value="${i}">${esc(n)}</option>`).join('');$('ss').onchange=find;$('q').oninput=find;$('la').onchange=find;$('res').onclick=e=>{const b=e.target.closest('button');if(b)open1(+b.dataset.i)};
+function loadS(){if(SCH||loadS.on)return;loadS.on=1;Promise.all([file('schools.json'),file('trusts.json')]).then(([s,t])=>{TR=t.TR;CON=t.CON.map(c=>({t:c[0],s:c[1],v:c[2],a:c[3],b:c[4],n:c[5],u:c[6]}));TOF=[];TR.forEach((t,k)=>t[1].forEach(i=>TOF[i]=k));SCH=s;find();trStart();const k=SCH.findIndex(x=>dec(x[5]).length===3);open1(k<0?0:k)}).catch(e=>{loadS.on=0;$('rc').textContent=$('tc').textContent='The school list could not be loaded. '+e.message})}
+
+/* money */
+const M=K.money;
+let mi=0,m5=9;const mm=v=>v==null?'–':(v<0?'−':'')+'£'+(Math.abs(v)>=1?Math.abs(v).toFixed(1)+'m':fmt(Math.abs(v)*1000)+'k'),shade=i=>i==m5?'var(--hot)':['light-dark(#141413,#f1f0ea)','light-dark(#5b5a55,#b9b8b0)','light-dark(#96958d,#83827a)','light-dark(#c4c3bc,#565550)'][i];
+function money(){const m=M[mi];m5=(m.f||[]).length-1;$('mo-title').textContent=m.title;$('cos').innerHTML=M.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===mi}">${x.n}</button>`).join('');$('f1s').innerHTML=`${esc(m.co)}. Company number ${m.num}. <a href="https://find-and-update.company-information.service.gov.uk/company/${m.num}/filing-history" style="color:inherit">See its filings</a>`;
+ if(m.f){const t=m.f.reduce((a,q)=>a+q[1],0);$('f1').textContent=`Where each £1 of income went, year to ${m.fy||m.y.at(-1)}`;$('flow').innerHTML=`<div class="pound" aria-hidden="true">${m.f.map((q,i)=>`<i style="flex:${q[1]};background:${shade(i)}"></i>`).join('')}</div><div class="pl">${m.f.map((q,i)=>`<div><span><i class="key" style="background:${shade(i)}"></i>${q[0]}</span><span class="mut">${mm(q[1])}</span><b>${Math.round(q[1]/t*100)}p</b></div>`).join('')}</div>`}else{$('f1').textContent='Income isn’t published';$('flow').innerHTML='<p style="margin-top:10px">Smaller companies can leave income out of their accounts, so this shows what they own after debts, their results and their staff.</p>'}
+ const k=m.t||m.na,mx=Math.max(...k.map(v=>Math.abs(v||0)));$('f2').textContent=m.t?'Income by year':'Net assets by year (what it owns minus what it owes)';$('yrs').innerHTML=k.map((v,i)=>`<div><b>${mm(v)}</b><i style="height:${Math.abs(v||0)/mx*68}%;${v<0?'background:var(--s1)':''}"></i><span>${m.y[i]}</span></div>`).join('');
+ const R=[m.op&&['Operating profit',m.op,mm],['Profit after tax',m.net,mm],['Cash at year end',m.cash,mm],['Average staff',m.st,v=>v==null?'–':fmt(v)]].filter(Boolean);$('fin').tHead.innerHTML='<tr><th>Year to</th>'+m.y.map(y=>`<th>${y}</th>`).join('')+'</tr>';$('fin').tBodies[0].innerHTML=R.map(r=>`<tr><td>${r[0]}</td>${r[1].map(v=>`<td>${r[2](v)}</td>`).join('')}</tr>`).join('');$('facts').innerHTML=m.w.map(q=>`<li>${esc(q[0])}<small>${esc(q[1])}</small></li>`).join('')}
+$('cos').onclick=e=>{const b=e.target.closest('button');if(b){mi=+b.dataset.i;money()}};
+$('nxt').tBodies[0].innerHTML=K.nextAccounts.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+
+/* census reminders */
+const DUE={1:[3,3,'Spring'],2:[7,14,'Summer'],3:[11,4,'Autumn']};function due(now=new Date()){let y=+C[L].slice(0,4),t=+C[L][5];const td=new Date(now.getFullYear(),now.getMonth(),now.getDate()),o=[];for(let i=0;i<3;i++){t++;if(t>3){t=1;y++}const[m,d,n]=DUE[t],w=new Date(y,m,d),k=Math.round((w-td)/864e5);o.push(`<div class="due${k<=0?' now':''}"><span>${n} ${y}</span><span>${k<=0?'<b>Check now</b><br><span class="sm mut">due ':''}${w.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}${k<=0?'</span>':`<br><span class="sm mut">in ${k} day${k===1?'':'s'}</span>`}</span></div>`)}$('due').innerHTML=o.join('')}due();
+/* updates panel: owner only. The ticks belong to one census, so each new census starts a fresh list */
+const OWNER=!/[?&]visitor\b/.test(location.search);document.body.classList.toggle('visitor',!OWNER);
+if(OWNER){const y=+C[L].slice(0,4),t=+C[L][5],nt=t===3?1:t+1,ny=t===3?y+1:y,CODE=`${ny}-${nt}`,[m,d,n]=DUE[nt],w=new Date(ny,m,d),k=Math.ceil((w-new Date())/864e5),when=w.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),a=(u,x)=>`<a href="${u}" target="_blank" rel="noopener">${x}</a>`,pick=(i,x)=>`<span class="btn pick">${x}<input type="file" id="${i}" aria-label="${x}"></span>`;
+ const LAST='https://www.whatdotheyknow.com/request/school_mis_suppliers_from_the_oc_2',LIST=[['Check the census file is out',`Look on WhatDoTheyKnow for DfE's ${n.toLowerCase()} ${ny} reply. ${a(K.lastRequest||LAST,'Open the last request')}`],['Download the census spreadsheet','Leave it exactly as it is. No renaming or tidying.'],['Download the trust file',`Tick only SAT and MAT membership history. ${a('https://get-information-schools.service.gov.uk/Downloads','Open DfE downloads')}`],['Upload both files','People’s names are taken out of the trust file on this device, before it is sent.',`<div class="acts">${pick('f-c','Add census file')}${pick('f-t','Add trust file')}</div>`],['Check the summary, then publish','It appears at the top of this panel, usually within two minutes. Nothing changes until you publish.'],['Look over the app','Read the dashboard headline, the watch list and any contracts about to end. Ask your AI to refresh the written notes.']];
+ let ticks={},q=[],up=null,stat={},busy='',fail='',lastFail='';
+ const on=()=>ticks[CODE]||[],left=()=>ticks[C[L]]&&!ticks[C[L]].includes(5);
+ $('now').className='nowc'+(k<=0?' on':'');$('now').innerHTML=`<span class="sm">Data runs to ${low(C[L])}</span><b>${k<=0?`${n} ${ny} is due now`:`Next: ${n.toLowerCase()} ${ny}`}</b><span>${k<=0?`Due since ${when}`:`Check from ${when}, in ${k} day${k===1?'':'s'}`}</span>`;
+ $('ck-t').textContent=`Add the ${n.toLowerCase()} ${ny} data`;$('ck').innerHTML=LIST.map(([h,x,z],i)=>`<li><label><input type="checkbox" data-i="${i}"><span>${h}</span></label><p>${x}</p>${z||''}</li>`).join('');
+ const upd=()=>{const o=on();$('ck-b').style.width=o.length/LIST.length*100+'%';$('ck-n').textContent=o.length===LIST.length?'All done':`${o.length} of ${LIST.length} done`;$('ck').querySelectorAll('[type=checkbox]').forEach(c=>c.checked=o.includes(+c.dataset.i));
+  $('up-dot').hidden=!(k<=0&&o.length<LIST.length||q.length||up&&!up.empty||left());$('wq-n').hidden=!q.length;$('wq-n').textContent=q.length;
+  $('left').innerHTML=left()?`<div class="job"><b>One thing left from ${low(C[L])}</b><p>${LIST[5][1]}</p><div class="acts"><button class="btn" id="l-d">Done</button></div></div>`:'';if($('l-d'))$('l-d').onclick=()=>tick(C[L],5,true)};
+ let saving=Promise.resolve();function tick(code,i,v){const s=new Set(ticks[code]||[]);v?s.add(i):s.delete(i);ticks[code]=[...s].sort();upd();return saving=saving.then(async()=>{const now=await get('state/ticks.json')||{},z=new Set(now[code]||[]);v?z.add(i):z.delete(i);now[code]=[...z].sort();await put('state/ticks.json',JSON.stringify(now),'Checklist',true)}).catch(e=>{fail='That tick wasn’t saved. '+e.message;job()})}
+ $('ck').onchange=e=>{if(e.target.dataset.i!=null)tick(CODE,+e.target.dataset.i,e.target.checked)};
+ /* the update waiting to be published */
+ const known=U0=>[...new Set([...D.SUP.map(u=>u.n)])].sort((a,b)=>a.localeCompare(b)),opt=(l,v)=>l.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join(''),sg=v=>(v>0?'+':v<0?'−':'')+fmt(Math.abs(v));
+ function job(){let h='';if(fail)h+=`<div class="job"><p class="err" role="alert">${esc(fail)}</p></div>`;if(busy)h+=`<div class="job"><b>${esc(busy)}</b><p class="mut">This usually takes one to two minutes. You can close this panel and come back.</p></div>`;
+  else if(up){const pr=up.problems||[];if(pr.length)h+=`<div class="job"><b>This file can’t be used yet</b>${pr.map(x=>`<p>${esc(x)}</p>`).join('')}${up.empty?'':'<div class="acts"><button class="btn" data-do="discard">Set it aside</button></div>'}</div>`;
+   else if(!up.empty){if(up.names.length)h+=`<div class="job"><b>New supplier name${up.names.length>1?'s':''}</b><p>DfE used ${up.names.length>1?'names':'a name'} the tracker hasn’t seen. Choose who ${up.names.length>1?'they are':'it is'}, or type a new supplier.</p>${up.names.map(([x,c],i)=>`<label class="fld">${esc(x)} (${nS0(c)})<input list="sup-l" data-n="${i}" autocomplete="off" placeholder="Supplier"></label>`).join('')}<datalist id="sup-l">${opt([...known(),'Not reported'])}</datalist><div class="acts"><button class="btn main" data-do="names">Save names</button><button class="btn" data-do="discard">Set it aside</button></div></div>`;
+    if(up.jumps.length)h+=`<div class="job"><b>Unusually big change</b>${up.jumps.map(([s,v])=>`<p>${esc(s)} moved ${v>0?'up':'down'} ${Math.abs(v)} percentage points in one term.</p>`).join('')}<p>That could be real, or a fault in the file.</p><div class="acts"><button class="btn main" data-do="jump">It’s right, carry on</button><button class="btn" data-do="discard">Set it aside</button></div></div>`;
+    h+=`<div class="job${up.ready?' go':''}"><b style="font-size:20px;font-weight:500">${up.ready?'Ready to publish':'What the file says so far'}</b>${up.censuses.map(c=>`<p><b>${esc(c.label)}:</b> ${fmt(c.schools)} schools, ${sg(c.schools-c.was)} since ${c.before.toLowerCase()}. ${fmt(c.moved)} changed supplier.${c.pupils?'':' It has no pupil numbers.'}</p><table><thead><tr><th>Supplier</th><th>Schools</th><th>Change</th></tr></thead><tbody>${c.rows.map(([s,v,o])=>`<tr><td>${esc(s)}</td><td>${fmt(v)}</td><td>${sg(v-o)}</td></tr>`).join('')}</tbody></table>`).join('')}${up.trusts?`<p><b>Trust file:</b> ${fmt(up.trusts.trusts)} trusts with two or more schools (${up.trusts.trusts-up.trusts.was?sg(up.trusts.trusts-up.trusts.was):'no change'}).</p>`:'<p>No trust file added. The last one will still be used.</p>'}${(up.notes||[]).map(x=>`<p>${esc(x)}</p>`).join('')}${up.ready?`<div class="acts"><button class="btn main" data-do="publish">Publish</button><button class="btn" data-do="discard">Set it aside</button></div>`:''}</div>`}}
+  $('job').innerHTML=h}
+ const nS0=c=>`${fmt(c)} school${c===1?'':'s'}`;
+ $('job').onclick=e=>{const b=e.target.closest('[data-do]');if(!b)return;const o={do:b.dataset.do};if(o.do==='names'){o.map={};$('job').querySelectorAll('[data-n]').forEach(x=>o.map[up.names[x.dataset.n][0]]=x.value.trim());if(Object.values(o.map).some(x=>!x)){fail='Choose a supplier for every name.';job();fail='';return}}act(o,{publish:'Publishing',discard:'Setting it aside',names:'Saving the names',jump:'Carrying on'}[o.do])};
+ /* approvals */
+ const F=[['t','Income, £m'],['op','Operating profit, £m'],['net','Profit after tax, £m'],['na','Net assets, £m'],['cash','Cash at year end, £m'],['st','Average staff']];
+ function queue(){$('wq-b').innerHTML=q.length?q.map((x,i)=>`<form class="it" data-i="${i}">${x.kind==='contract'?`<div><b>${esc(x.trust)}</b><p class="mut">${esc(x.title)}. Buyer: ${esc(x.buyer)}. Published ${esc(x.dateText)}. ${a(esc(x.link),'Read the notice')}</p></div><label class="fld">Supplier<select name="supplier">${opt(known(),x.supplier)}</select></label><label class="fld">Value, £<input name="value" inputmode="decimal" value="${x.value??''}"></label><div class="g2"><label class="fld">Starts<input name="start" type="date" value="${esc(x.start)}"></label><label class="fld">Ends<input name="end" type="date" value="${esc(x.end)}"></label></div><label class="fld">Note, if needed<input name="note"></label>`
+   :`<div><b>${esc(x.company)}: ${esc(x.text)}</b><p class="mut">Filed ${esc(x.dateText)}. ${a(esc(x.link),'See its filings')}</p></div>${x.kind==='accounts'?`<p>${x.scan?'These are a scan, so the figures can’t be read automatically. Ask your AI to read them with you, or type them in.':'These figures were read from the filing. Check them against the document.'}</p><label class="fld">Year to<input name="year" value="${esc(x.year)}" placeholder="Aug 2027" required pattern="[A-Z][a-z]{2} 20[0-9]{2}" title="Like Aug 2027"></label><div class="g2">${F.map(([k,l])=>`<label class="fld">${l}<input name="${k}" inputmode="text" value="${x.figures?.[k]??''}"></label>`).join('')}</div><label class="fld">Point to add to “What you need to know”, if any<textarea name="fact"></textarea></label>`:`<label class="fld">What the Money tab will say<textarea name="fact" required>${esc(x.text)}</textarea></label>`}`}<p class="err" role="alert"></p><div class="acts"><button class="btn main">Approve</button><button class="btn" type="button" data-x="1">Not needed</button></div></form>`).join(''):'<p>Nothing waiting. New company filings and contract notices will appear here until you approve them.</p>'}
+ $('wq-b').onsubmit=e=>{e.preventDefault();const f=e.target,x=q[f.dataset.i],o=Object.fromEntries(new FormData(f)),num=['value',...F.map(z=>z[0])];for(const z of num)if(z in o){const s=o[z].replace(/[£,\s]/g,'').replace('−','-');if(s!==''&&!isFinite(s)){f.querySelector('.err').textContent='Use numbers only in the figure boxes.';return}o[z]=s===''?null:+s}if(x.kind==='contract')o.uid=x.uid;act({do:'approve',id:x.id,edit:o},'Adding it to the app')};
+ $('wq-b').onclick=e=>{if(e.target.dataset.x)act({do:'dismiss',id:q[e.target.closest('form').dataset.i].id},'Removing it from the list')};
+ function weekly(){const old=x=>x&&Date.now()-new Date(x.at)>14*864e5,row=(h,x)=>`<div class="due"><span>${h}<br><span class="sm ${x&&x.ok===false||old(x)?'err':'mut'}">${x?esc(x.msg)+(old(x)?' It hasn’t run for over two weeks.':''):'Hasn’t run yet.'}</span></span><span class="sm mut">${x?new Date(x.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):''}</span></div>`;$('wk').innerHTML=row('Companies House',stat.companies)+row('Contract notices',stat.contracts)+'<p class="sm mut" style="margin-top:10px">These run every Monday morning.</p>'}
+ /* sending work to GitHub, then waiting for it to finish */
+ const waiting=async()=>{const l=await Promise.all(['inbox','decisions'].map(async p=>{try{return await(await gh('/contents/'+p)).json()}catch(e){if(e.status===404)return[];throw e}}));return l.flat().some(f=>f.type==='file'&&f.name!=='README.md')};
+ async function settle(){const end=Date.now()+12*6e4;await sleep(8000);while(Date.now()<end){try{if(!await waiting())return true}catch(e){if(!e.off)throw e}await sleep(7000)}return false}
+ let chain=0;async function run(label,fn){fail='';busy=label;job();const me=++chain;try{const r=await fn();if(await settle()){if(me===chain){busy='';await refresh();return r}}else throw Error('It’s taking longer than expected. Look at the Actions page in the private repository, or ask your AI to.')}catch(e){if(me===chain)busy='';fail=e.message;job()}}
+ async function act(o,label){$('sheet').querySelector('.sb').scrollIntoView();$('sheet').scrollTop=0;const v=VER?.v;await run(label,()=>put(`decisions/${new Date().toISOString().replace(/[:.]/g,'-')}.json`,JSON.stringify(o),'Decision: '+o.do));if(fail||busy)return;if(stat.import?.ok===false){fail=stat.import.msg;job();return}const z=await get('build/version.json');if(z&&z.v!==v){if(o.do==='publish')try{sessionStorage.setItem('mt-open','1')}catch{}location.reload()}}
+ async function refresh(){const [u,i,s1,s2,s3,tk]=await Promise.all(['queue/update.json','queue/items.json','status/import.json','status/companies.json','status/contracts.json','state/ticks.json'].map(get));up=u;q=i||[];stat={import:s1,companies:s2,contracts:s3};ticks=tk||{};upd();job();queue();weekly()}
+ const safe=s=>s.normalize('NFKD').replace(/[^\w.() -]+/g,' ').replace(/\s+/g,' ').trim().slice(-90);
+ $('ck').addEventListener('change',async e=>{const f=e.target.files?.[0],id=e.target.id;if(!f)return;e.target.value='';try{fail='';
+  if(id==='f-c'){if(!/\.(xlsx|csv)$/i.test(f.name))throw Error('The census file should end in .xlsx or .csv.');if(f.size>3e7)throw Error('That file is too big to be the census.');const b=new Uint8Array(await f.arrayBuffer());run('Reading the census file',()=>put(`inbox/census-${CODE} ${safe(f.name)}`,b,'Upload census file'))}
+  else{const x=await trustFile(f),z=new Date().toISOString();run('Reading the trust file',()=>put(`inbox/trusts-${z.slice(0,10)}-${z.slice(11,19).replace(/:/g,'')}.csv`,x,'Upload trust file'))}}catch(x){fail=x.message;job()}$('sheet').scrollTop=0});
+ $('up').onclick=()=>{$('sheet').showModal();document.documentElement.style.overflow='hidden';if(!busy)refresh().catch(e=>{fail=e.message;job()})};$('sh-x').onclick=()=>$('sheet').close();$('sheet').onclose=()=>document.documentElement.style.overflow='';$('sheet').onclick=e=>{if(e.target===$('sheet'))$('sheet').close()};
+ $('lk').onclick=()=>vault.lock();$('fg').onclick=()=>$('fg-c').hidden=false;$('fg-y').onclick=async()=>{try{await store('clear')}catch{}await vault.lock(true)};$('ver').textContent=`App version ${BUILD}. Data built ${VER?day(VER.built):'earlier, shown from the saved copy'}.`;
+ upd();queue();weekly();refresh().then(()=>{let o;try{o=sessionStorage.getItem('mt-open');sessionStorage.removeItem('mt-open')}catch{}if(o)$('up').onclick()}).catch(()=>{})}
+/* The trust download holds headteachers' names, so only six columns leave this device. Accepts the CSV or the zip it comes in */
+async function trustFile(f){let b=new Uint8Array(await f.arrayBuffer());
+ if(b[0]===80&&b[1]===75){const v=new DataView(b.buffer),u=new TextDecoder();let e=b.length-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw Error('That zip file could not be opened.');let p=v.getUint32(e+16,true),hit;for(let i=v.getUint16(e+10,true);i--;){const nl=v.getUint16(p+28,true),nm=u.decode(b.subarray(p+46,p+46+nl));if(/membership.*\.csv$/i.test(nm)||(!hit&&/\.csv$/i.test(nm)))hit={m:v.getUint16(p+10,true),n:v.getUint32(p+20,true),o:v.getUint32(p+42,true)};p+=46+nl+v.getUint16(p+30,true)+v.getUint16(p+32,true)}
+  if(!hit)throw Error('There is no trust file in that zip.');const s=hit.o+30+v.getUint16(hit.o+26,true)+v.getUint16(hit.o+28,true),z=b.subarray(s,s+hit.n);b=hit.m?new Uint8Array(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()):z}
+ let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(b)}catch{t=new TextDecoder('windows-1252').decode(b)}
+ const rows=[];let r=[],c='',i=0,qt=false;for(;i<t.length;i++){const x=t[i];if(qt){if(x==='"'){if(t[i+1]==='"'){c+='"';i++}else qt=false}else c+=x}else if(x==='"')qt=true;else if(x===','){r.push(c);c=''}else if(x==='\n'){r.push(c.replace(/\r$/,''));rows.push(r);r=[];c=''}else c+=x}if(c||r.length){r.push(c);rows.push(r)}
+ const H=rows[0].map(x=>x.trim()),ix=['Group UID','Group Name','Group Type','URN','Date Joined Group','Date Left Group'].map(x=>H.indexOf(x));if(ix.includes(-1))throw Error('That isn’t the trust membership file. On DfE’s downloads page, tick only SAT and MAT membership history.');
+ const o=rows.slice(1).filter(x=>x[ix[0]]&&x[ix[3]]).map(x=>ix.map(j=>/[",\n]/.test(x[j]||'')?'"'+x[j].replace(/"/g,'""')+'"':x[j]||'').join(','));return'uid,name,type,urn,joined,left\n'+o.join('\n')+'\n'}
+
+/* trusts */
+let TR=[],CON=[],TOF=[];let tsel=-1,tview='f',trOn=false;
+const nowOf=i=>dec(SCH[i][5]).at(-1)[0],tally=a=>{const m={};a.forEach(k=>m[k]=(m[k]||0)+1);return Object.entries(m).map(([k,n])=>[+k,n]).sort((a,b)=>b[1]-a[1])},dt=x=>new Date(x+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),nS=n=>`${fmt(n)} school${n===1?'':'s'}`,key=k=>`<i class="key" style="background:${col(gi(k))}"></i>`,sn=k=>esc(short(names[k]));
+const moving=c=>nowOf(TR[c.t][1][0])!=null&&TI[c.t][0][0]!==names.indexOf(c.s);let TI=[];
+function trStart(){TI=TR.map(t=>tally(t[1].map(nowOf)));trOn=true;trList();trOpen(TR.findIndex(t=>/^Outwood/.test(t[0]))>=0?TR.findIndex(t=>/^Outwood/.test(t[0])):0);trWatch();trCon()}
+function trList(){if(!trOn)return;const q=$('tq').value.trim().toLowerCase(),m=TR.map((t,k)=>k).filter(k=>!q||TR[k][0].toLowerCase().includes(q));$('tc').textContent=m.length?`${fmt(m.length)} trust${m.length===1?'':'s'} with two or more schools${m.length>60?', showing the biggest 60':''}`:'No trusts match. Try part of the name.';$('tl').innerHTML=m.slice(0,60).map(k=>`<li><button data-k="${k}" aria-current="${k===tsel}"><span>${esc(TR[k][0])}<br><span class="sm mut">${nS(TR[k][1].length)}</span></span><span class="sm">${key(TI[k][0][0])}${sn(TI[k][0][0])}${TI[k].length>1?` ${Math.round(TI[k][0][1]/TR[k][1].length*100)}%`:''}</span></button></li>`).join('')}
+function trOpen(k){tsel=k;const [n,ids]=TR[k],I=TI[k],rows=ids.map(i=>({i,r:dec(SCH[i][5])})).sort((a,b)=>a.r.at(-1)[0]-b.r.at(-1)[0]||a.r.at(-1)[1]-b.r.at(-1)[1]||a.r[0][0]-b.r[0][0]),ev={};rows.forEach(({r})=>r.forEach((q,j)=>{if(j){const e=q[1]+'|'+r[j-1][0]+'|'+q[0];ev[e]=(ev[e]||0)+1}}));
+ const E=Object.entries(ev).map(([e,c])=>[...e.split('|').map(Number),c]).sort((a,b)=>b[0]-a[0]||b[3]-a[3]),X=c=>(xOf(C[c])-xOf(C[0]))/(xOf(C[L])+.3-xOf(C[0]))*400,h=rows.length>50?7:rows.length>20?10:14,c=CON.find(c=>c.t===k);
+ $('td').innerHTML=`<h2>${esc(n)}</h2><p class="mut">${nS(ids.length)} today</p>${c?`<div class="sg">${moving(c)?`<b>Signed with ${esc(c.s)}, not moved yet.</b> `:`<b>Contract with ${esc(c.s)}.</b> `}${c.b?`Runs from ${dt(c.a)} to ${dt(c.b)}. `:''}${esc(c.n)} <a href="${esc(c.u)}" target="_blank" rel="noopener">Read the notice</a></div>`:''}<div class="ev" style="margin-top:14px">${I.map(([s,m])=>`<p><span>${key(s)}${sn(s)}</span><b>${nS(m)}</b></p>`).join('')}</div><div class="tax"><span>2010</span><span>Each row is one school</span><span>${LY}</span></div><svg class="tg" id="tg" viewBox="0 0 400 ${rows.length*h}" preserveAspectRatio="none" style="height:${rows.length*h}px" role="img" aria-label="Supplier used by each school in ${esc(n)} over time">${rows.map(({i,r},y)=>r.map((q,j)=>`<rect data-i="${i}" data-j="${j}" x="${X(q[1]).toFixed(1)}" y="${y*h}" width="${((r[j+1]?X(r[j+1][1]):400)-X(q[1])).toFixed(1)}" height="${h-1.5}" fill="${col(gi(q[0]))}"/>`).join('')).join('')}</svg><p class="sm mut" style="margin-top:8px">These are the trust's schools today. Some joined it recently, so their earlier years may be under a different trust or council. Tap a row to open that school.</p>${E.length?`<h2 style="margin-top:18px">Changes</h2><div class="ev">${E.slice(0,8).map(([w,a,b,m])=>`<p><span class="mut">${lab(C[w])}</span><span>${nS(m)} went from ${sn(a)} to ${sn(b)}</span></p>`).join('')}</div>${E.length>8?`<p class="sm mut" style="margin-top:6px">Showing the latest 8 of ${E.length}.</p>`:''}`:''}`;
+ const g=$('tg');g.onclick=e=>{const i=e.target.dataset?.i;if(i!=null){$('q').value='';goView('schools');open1(+i)}};g.onpointermove=e=>{const d=e.target.dataset;if(d?.i==null)return hide();const r=dec(SCH[d.i][5]);showTip(e,`<b>${esc(SCH[d.i][1])}</b><br>${sn(r[d.j][0])} from ${lab(C[r[d.j][1]]).toLowerCase()}`)};g.onpointerleave=hide;document.querySelectorAll('#tl button').forEach(b=>b.setAttribute('aria-current',+b.dataset.k===k))}
+function trWatch(){const si=names.indexOf('SIMS'),G=[[],[],[]];TI.forEach((I,k)=>{const n=TR[k][1].length,m=I.find(q=>q[0]===si)?.[1]||0;if(!m||CON.some(c=>c.t===k&&moving(c)))return;const aw=(n-m)/(n-1);G[m===n?2:aw>=.5?0:1].push([k,m,n,I.find(q=>q[0]!==si)?.[0]])});const T=G.map(g=>g.reduce((a,q)=>a+q[1],0)),mv=CON.filter(moving);
+ const row=([k,m,n,o])=>`<li><button data-k="${k}"><span>${esc(TR[k][0])}${o!=null?`<br><span class="sm mut">Others mainly on ${sn(o)}</span>`:''}</span><span><b>${m}</b> of ${n} on SIMS</span></button></li>`,sec=(h,p,g,c=12)=>!g.length?'':`<div class="wg"><h2>${h}</h2><p class="mut">${p}</p><ul class="wl">${g.sort((a,b)=>b[1]-a[1]).map((q,i)=>i<c?row(q):row(q).replace('<li>','<li hidden>')).join('')}</ul>${g.length>c?`<button class="lk more">Show all ${g.length} trusts</button>`:''}</div>`;
+ $('tp-w').innerHTML=`${mv.length?`<div class="wg"><h2>Signed, but not moved yet</h2><p class="mut">A public notice names a new supplier, and the ${low(C[L])} census still shows the old one.</p><ul class="wl">${mv.map(c=>`<li><button data-k="${c.t}"><span>${esc(TR[c.t][0])}<br><span class="sm mut">${c.a?'Starts '+dt(c.a):esc(c.n.split('.')[0])}</span></span><span>${nS(TR[c.t][1].length)}<br><b>${sn(TI[c.t][0][0])} to ${esc(c.s)}</b></span></button></li>`).join('')}</ul></div>`:''}${sec(`More likely to leave SIMS: ${nS(T[0])} in trusts mostly on another supplier`,`About ${ST.rate.most}% of schools in this position left SIMS within a year, in ${ST.year-1} and ${ST.year} combined.`,G[0])}${sec(`More likely to leave SIMS: ${nS(T[1])} in trusts partly on another supplier`,`About ${ST.rate.some}% left within a year.`,G[1])}${sec(`Biggest trusts with every school on SIMS`,`${nS(T[2])} in all. About ${ST.rate.all}% left within a year, but when a trust decides, it usually moves everyone.`,G[2],10)}<p class="sm mut" style="max-width:760px">For comparison, about ${ST.rate.none}% of SIMS schools outside a trust left within a year. These are past patterns, so they show who is more likely to move, not who will.</p>`;
+ $('tp-w').onclick=e=>{const m=e.target.closest('.more');if(m){m.previousElementSibling.querySelectorAll('[hidden]').forEach(x=>x.hidden=false);m.remove();return}const b=e.target.closest('[data-k]');if(b)goTrust(+b.dataset.k)}}
+function trCon(){const lim=new Date();lim.setFullYear(lim.getFullYear()+1);$('ct').tBodies[0].innerHTML=[...CON].sort((a,b)=>(a.b||'9')<(b.b||'9')?-1:1).map(c=>`<tr><td><button data-k="${c.t}">${esc(TR[c.t][0])}</button><br><span class="sm mut">${nS(TR[c.t][1].length)}</span></td><td>${key(names.indexOf(c.s))}${esc(c.s)}${moving(c)?`<br><span class="sm">Still on ${sn(TI[c.t][0][0])} in the census</span>`:''}</td><td>${c.b?(new Date(c.b)<=lim?`<b>${dt(c.b)}</b>`:dt(c.b)):'Not stated'}${c.n?`<br><span class="sm mut">${esc(c.n)}</span>`:''}</td><td class="num">${c.v?'£'+fmt(c.v):'Not stated'}</td><td><a href="${esc(c.u)}" target="_blank" rel="noopener">Open</a></td></tr>`).join('');$('ct').onclick=e=>{const b=e.target.closest('button');if(b)goTrust(+b.dataset.k)}}
+const goView=v=>{try{location.hash=v}catch{}show(v);scrollTo(0,0)},setT=v=>{tview=v;for(const k of 'fwc'){$('tp-'+k).hidden=k!==v;$('tv-'+k).setAttribute('aria-pressed',k===v)}$('tr-h').textContent={f:'When a trust changes supplier, its schools usually go together',w:'Schools on SIMS whose trust is already moving on',c:'Which trust contracts are running, and when they end'}[v]},goTrust=k=>{setT('f');goView('trusts');trOpen(k);trList();if(innerWidth<=700)$('td').scrollIntoView({block:'start'})};
+$('tq').oninput=trList;$('tl').onclick=e=>{const b=e.target.closest('button');if(b){trOpen(+b.dataset.k);if(innerWidth<=700)$('td').scrollIntoView({block:'start'})}};for(const k of 'fwc')$('tv-'+k).onclick=()=>{setT(k);hide()};
+
+/* suppliers */
+const U=D.SUP,OW=K.owners,NOTE=K.notes;
+const MON=K.moneyFor,short=n=>n==='Advanced Learning / Cloud School'?'Advanced Learning':n,ucol=n=>{const i=S.indexOf(n);return i<0?'var(--s6)':col(gi(i))},f0=u=>u.c.findIndex(v=>v),l0=u=>{let i=L;while(i&&!u.c[i])i--;return i},pkI=u=>u.c.indexOf(Math.max(...u.c)),TOPN=Math.max(...U.flatMap(u=>u.c)),own=u=>Object.keys(OW).find(k=>OW[k].includes(u.n))||'Other owners';
+let by='s',su=null;const xs=i=>(xOf(C[i])-2010.76)/(xOf(C[L])-2010.76)*200;$('su-ax').innerHTML=[0,1,2,3,4].map(i=>`<span>${Math.round(2010+(LY-2010)*i/4)}</span>`).join('');$('r-con').textContent=day(K.read.contracts);$('foot').textContent=`School figures: DfE census releases under FOI, ${low(C[0])} to ${low(C[L])}. Trust membership: DfE’s Get Information about Schools, ${day(K.read.trusts)}. Company figures: annual accounts filed at Companies House, last updated here on ${day(K.read.companies)}. Not financial advice.`;
+const spin=u=>{const a=f0(u),b=l0(u),t=[],d=[];for(let i=a;i<=b;i++){const h=u.c[i]?Math.max(.9,Math.sqrt(u.c[i]/TOPN)*18):.4;t.push(xs(i).toFixed(1)+' '+(19-h).toFixed(1));d.unshift(xs(i).toFixed(1)+' '+(19+h).toFixed(1))}if(a===b){const x=xs(a);return`M${Math.min(x,197)} 18h3v2h-3Z`}return'M'+t.join('L')+'L'+d.join('L')+'Z'};
+function supList(){const g=by==='s'?[['Growing','more schools than a year ago',u=>u.c[L]>u.c[YA]],['Shrinking or flat','still used, but not growing',u=>u.c[L]&&u.c[L]<=u.c[YA]],['Gone','no schools left',u=>!u.c[L]]]:[...Object.keys(OW),'Other owners'].map(k=>[k,'',u=>own(u)===k]);
+ $('ll').innerHTML=g.map(([t,d,f])=>{const r=U.filter(f).sort((a,b)=>by==='s'&&t==='Gone'?Math.max(...b.c)-Math.max(...a.c):b.c[L]-a.c[L]||Math.max(...b.c)-Math.max(...a.c)),n=r.reduce((a,u)=>a+u.c[L],0);return`<h3>${t} <span>${d?d+', ':''}${r.length} supplier${r.length>1?'s':''}, ${fmt(n)} school${n===1?'':'s'} now</span></h3>`+r.map(u=>`<button class="lr" data-n="${esc(u.n)}" aria-current="${u===su}"><span>${esc(short(u.n))}</span><svg viewBox="0 0 200 38" preserveAspectRatio="none" aria-hidden="true"><path d="${spin(u)}" fill="${ucol(u.n)}"/></svg><span>${u.c[L]?fmt(u.c[L]):`<span class="mut sm">left ${lab(C[l0(u)]).slice(-4)}</span>`}</span></button>`).join('')}).join('')}
+function supDraw(){const u=su;if(!u||!$('sch'))return;const a=f0(u),b=Math.min(L,l0(u)+1),mx=Math.max(...u.c),stp=[1,2,5,10,20,50,100,200,500,1000,2000,5000].find(s=>mx/s<=4)||5000,top=Math.ceil(mx/stp)*stp,tk=[];for(let t=0;t<=top;t+=stp)tk.push(t);lines($('sch'),{h:210,x:[2010.6,XE],max:top,ticks:tk,f:fmt,s:[{c:ucol(u.n),w:3,p:u.c.map((v,i)=>[xOf(C[i]),v]).slice(a,b+1)}],hit:v=>{const i=near(v),t=ser0[i];return{x:xOf(C[i]),h:`<b>${lab(C[i])}</b><br>${fmt(u.c[i])} school${u.c[i]===1?'':'s'}, ${(u.c[i]/t*100).toFixed(1)}% of all`}}})}
+const ser0=C.map((_,i)=>grp(i,-1).reduce((a,b)=>a+b,0));
+function supOpen(n){su=U.find(u=>u.n===n)||U[0];const u=su,p=pkI(u),now=u.c[L],T=now?lab(C[L]):lab(C[p]),pt=u.ph.reduce((a,b)=>a+b,0),q=(l,e)=>l.length?l.slice(0,5).map(x=>`<div class="q"><span><i class="key" style="background:${ucol(x[0])}"></i>${esc(short(x[0]))}</span><b>${fmt(x[1])}</b></div>`).join(''):`<p class="mut">${e}</p>`,sm=a=>a.reduce((x,y)=>x+y[1],0),tp=u.ph.map((v,i)=>[A.phases[i],v]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,4),si=names.indexOf(u.n);
+ $('sd').innerHTML=`<h2>${esc(short(u.n))}</h2><p class="mut sm">${own(u)==='Other owners'?'':'Owner today: '+own(u)}</p>${NOTE[u.n]?`<p style="margin-top:8px">${esc(NOTE[u.n])}</p>`:''}<div class="st"><p><b>${fmt(now)}</b><span class="sm mut">schools now</span></p><p><b>${fmt(u.c[p])}</b><span class="sm mut">at its peak, ${lab(C[p]).toLowerCase()}</span></p><p><b>${fmt(u.e)}</b><span class="sm mut">have ever used it</span></p><p><b>${lab(C[f0(u)]).slice(-4)}</b><span class="sm mut">${f0(u)?'first seen':'or earlier, first seen'}</span></p></div>${now&&si>=0?'<button class="lk" id="su-s">See its schools</button>':''}${u.n in MON?'<button class="lk" id="su-m">See the money</button>':''}<svg class="chart" id="sch" height="210" role="img" aria-label="Schools using ${esc(short(u.n))} over time"></svg><div class="io"><div><h3>${fmt(sm(u.i))} joined from</h3>${q(u.i,'None recorded')}</div><div><h3>${fmt(sm(u.o))} left for</h3>${q(u.o,'None recorded')}</div><div><h3>School types</h3>${tp.map(x=>`<div class="q"><span>${esc(x[0])}</span><b>${Math.round(x[1]/pt*100)}%</b></div>`).join('')}</div><div><h3>Top councils</h3>${u.la.slice(0,4).map(x=>`<div class="q"><span>${esc(A.la[x[0]]||x[0])}</span><b>${fmt(x[1])}</b></div>`).join('')}</div></div><p class="sm mut" style="margin-top:10px">School types and councils are for ${T.toLowerCase()}${now?'':', its peak'}. Joined and left count every recorded switch since 2010, so a school can count more than once.</p>`;
+ $('sd').scrollTop=0;document.querySelectorAll('.lr').forEach(b=>b.setAttribute('aria-current',b.dataset.n===u.n));supDraw();const go=v=>{try{location.hash=v}catch{}show(v);scrollTo(0,0)};if($('su-s'))$('su-s').onclick=()=>{$('ss').value=si;$('q').value='';$('la').value='';go('schools');find()};if($('su-m'))$('su-m').onclick=()=>{mi=MON[u.n];money();go('money')}}
+$('ll').onclick=e=>{const b=e.target.closest('.lr');if(b){supOpen(b.dataset.n);if(innerWidth<=900)$('sd').scrollIntoView({block:'start'})}};
+const setBy=v=>{by=v;$('gb-s').setAttribute('aria-pressed',v==='s');$('gb-o').setAttribute('aria-pressed',v==='o');supList()};$('gb-s').onclick=()=>setBy('s');$('gb-o').onclick=()=>setBy('o');
+{const on=U.filter(u=>u.c[L]).length,b3=['SIMS','Arbor','Bromcom'].reduce((a,n)=>a+U.find(u=>u.n===n).c[L],0);$('su-title').textContent=`${U.length} suppliers since 2010. ${on} are left, and three of them serve ${Math.round(b3/ser0[L]*100)}% of schools`}
+supList();supOpen('RM Integris');
+
+/* tabs */
+const V=['dashboard','market','forecast','suppliers','trusts','schools','money'];function show(v){if(!V.includes(v))v='dashboard';V.forEach(k=>{$('v-'+k).hidden=k!==v;$('t-'+k).setAttribute('aria-selected',k===v)});hide();if(v!=='market')stop();if(v==='dashboard')drawLine();if(v==='market')size();if(v==='forecast')drawFc();if(v==='schools'||v==='trusts')loadS();if(v==='suppliers')supDraw();$('t-'+v).scrollIntoView({block:'nearest',inline:'nearest'})}
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b){try{location.hash=b.dataset.v}catch{}show(b.dataset.v);scrollTo(0,0)}};addEventListener('hashchange',()=>show(location.hash.slice(1)));
+const ro=new ResizeObserver(()=>{if(!$('v-dashboard').hidden)drawLine();if(!$('v-forecast').hidden)drawFc();if(!$('v-suppliers').hidden)supDraw();if(!$('v-market').hidden&&(cv.clientWidth!==W||cv.clientHeight!==HH))size()});ro.observe(document.querySelector('main'));
+new MutationObserver(()=>{if(!$('v-market').hidden){res();paint()}}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+$('app').hidden=false;$('load').hidden=true;$('line').classList.add('first');dash();moves();money();show(location.hash.slice(1));setTimeout(()=>$('line').classList.remove('first'),1300);addEventListener('resize',()=>{if(!$('v-dashboard').hidden)drawLine();if(!$('v-forecast').hidden)drawFc()});
+}
+})();
+</script>
+</body>
+</html>
